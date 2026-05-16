@@ -1,0 +1,2142 @@
+[
+  {
+    "row_index": 0,
+    "sdt": "6281578136914",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-192.60",
+    "lai_xe": "Phan Anh Hiệp | Lê Ngọc Lân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 1,
+    "sdt": "8201053731921",
+    "ngay_van_hanh": "10/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-597.40",
+    "lai_xe": "Nguyễn Thanh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 2,
+    "sdt": "8615858101906",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-192.60",
+    "lai_xe": "Lê Ngọc Lân | Nguyễn Dương Tân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 3,
+    "sdt": "8615858101906",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "39060057",
+    "bks": "29E-446.42",
+    "lai_xe": "Đỗ Văn Quỳnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 4,
+    "sdt": "639473924626",
+    "ngay_van_hanh": "09/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-582.70",
+    "lai_xe": "Đỗ Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 5,
+    "sdt": "639206940134",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 6,
+    "sdt": "639567045930",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "21980553",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 7,
+    "sdt": "639176523078",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 8,
+    "sdt": "16196368095",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "21980770",
+    "bks": "50E-702.24",
+    "lai_xe": "Chu Văn Tạo",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 9,
+    "sdt": "628814304466",
+    "ngay_van_hanh": "10/05/2026",
+    "trip_id": "21980770",
+    "bks": "29H-952.86",
+    "lai_xe": "Nguyễn Văn Hiệp | Nguyễn Thanh Tĩnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 10,
+    "sdt": "60123465293",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-133.26",
+    "lai_xe": "Hà Văn Huỳnh | Nguyễn Văn Ban",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 11,
+    "sdt": "60123465293",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 12,
+    "sdt": "639274741229",
+    "ngay_van_hanh": "10/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-151.10",
+    "lai_xe": "Đỗ Văn Vĩnh | Nguyễn Đình Văn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 13,
+    "sdt": "918866046671",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 14,
+    "sdt": "6281361434683",
+    "ngay_van_hanh": "09/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 15,
+    "sdt": "60138165996",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-952.86",
+    "lai_xe": "Nguyễn Văn Hiệp | Nguyễn Thanh Tĩnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 16,
+    "sdt": "819091490254",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 17,
+    "sdt": "6593856177",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "25879910",
+    "bks": "29E-106.07",
+    "lai_xe": "Vũ Văn Tùng | Thi Văn Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 18,
+    "sdt": "4798871175",
+    "ngay_van_hanh": "09/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 19,
+    "sdt": "639562369113",
+    "ngay_van_hanh": "09/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-336.70",
+    "lai_xe": "Phạm Văn Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 20,
+    "sdt": "639162945130",
+    "ngay_van_hanh": "11/04/2026",
+    "trip_id": "21980553",
+    "bks": "29H-953.83",
+    "lai_xe": "Hà Văn Huỳnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 21,
+    "sdt": "639173201526",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 22,
+    "sdt": "639772859203",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 23,
+    "sdt": "601114441241",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "21980770",
+    "bks": "29H-952.86",
+    "lai_xe": "Nguyễn Văn Hiệp | Nguyễn Thanh Tĩnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 24,
+    "sdt": "971523410064",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 25,
+    "sdt": "61411963126",
+    "ngay_van_hanh": "09/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 26,
+    "sdt": "61411963126",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 27,
+    "sdt": "917299553951",
+    "ngay_van_hanh": "21/04/2026",
+    "trip_id": "21981026",
+    "bks": "29H-952.86",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Thanh Tĩnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 28,
+    "sdt": "639274659172",
+    "ngay_van_hanh": "11/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-336.70",
+    "lai_xe": "Chử Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 29,
+    "sdt": "639063207671",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 30,
+    "sdt": "639213340686",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.83",
+    "lai_xe": "Vũ Quang Tùng | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 31,
+    "sdt": "639209119118",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-360.82",
+    "lai_xe": "Phạm Tiến Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 32,
+    "sdt": "639063207671",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "39060008",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": "Khong tim thay ve dung ngay 28/04/2026. Da chon ngay van hanh gan nhat: 2026-04-29. Cac ngay co ve: 2026-04-29, 2026-04-30, 2026-05-01"
+  },
+  {
+    "row_index": 33,
+    "sdt": "33772137687",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980553",
+    "bks": "29E-582.70",
+    "lai_xe": "Nguyễn Văn Thạo | Vi Anh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 34,
+    "sdt": "85298776204",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21980553",
+    "bks": "29E-582.70",
+    "lai_xe": "Vàng A Huyên | Đỗ Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 35,
+    "sdt": "85298776204",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-323.93",
+    "lai_xe": "Lại Hồng Trường | Đặng Văn Thế",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 36,
+    "sdt": "6589337449",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "33971113",
+    "bks": "29K-019.50",
+    "lai_xe": "Phạm Thành Trung | Lưu Văn Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 37,
+    "sdt": "639051830751",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 38,
+    "sdt": "600109666024",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 39,
+    "sdt": "639175122066",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.23",
+    "lai_xe": "Phạm Doãn Bình",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 40,
+    "sdt": "639453463665",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-333.75",
+    "lai_xe": "Nguyễn Quang Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 41,
+    "sdt": "639554933111",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 42,
+    "sdt": "8201054931969",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 43,
+    "sdt": "17786814343",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-608.29",
+    "lai_xe": "Đỗ Văn Thạch",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 44,
+    "sdt": "639273557573",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-361.84",
+    "lai_xe": "Lê Ngọc Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 45,
+    "sdt": "639302020278",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "39060008",
+    "bks": "29E-489.31",
+    "lai_xe": "Đinh Văn Giang",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 46,
+    "sdt": "639452739902",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-597.40",
+    "lai_xe": "Nguyễn Thanh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 47,
+    "sdt": "639175137650",
+    "ngay_van_hanh": "22/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-151.10",
+    "lai_xe": "Nguyễn Đình Văn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 48,
+    "sdt": "639912330598",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-952.86",
+    "lai_xe": "Nhâm Gia Đạt | Nguyễn Văn Hiệp",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 49,
+    "sdt": "639912330598",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-067.82",
+    "lai_xe": "Phạm Văn Hải | Trần Văn Hiếu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 50,
+    "sdt": "6580624869",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980581",
+    "bks": "29H-993.09",
+    "lai_xe": "Bùi Văn Tâm | Trần Xuân Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 51,
+    "sdt": "6287782959832",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-608.29",
+    "lai_xe": "Đỗ Văn Thạch",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 52,
+    "sdt": "639951073941",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-387.95",
+    "lai_xe": "Nguyễn Sĩ Tân | Phạm Đình Hải",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 53,
+    "sdt": "14242631578",
+    "ngay_van_hanh": "10/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 54,
+    "sdt": "14242631578",
+    "ngay_van_hanh": "08/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-337.13",
+    "lai_xe": "Đào Ngọc Minh | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 55,
+    "sdt": "8201063590326",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 56,
+    "sdt": "966533672677",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-387.18",
+    "lai_xe": "Phạm Trọng Khanh | Lương Đình Thể",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 57,
+    "sdt": "919850979856",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 58,
+    "sdt": "639178921985",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-074.57",
+    "lai_xe": "Hà Văn Huỳnh | Phạm Đình Phơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 59,
+    "sdt": "639304981454",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-192.71",
+    "lai_xe": "Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 60,
+    "sdt": "639063542309",
+    "ngay_van_hanh": "07/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-074.57",
+    "lai_xe": "Nguyễn Văn Đại | Phạm Đình Phơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 61,
+    "sdt": "639606146988",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980553",
+    "bks": "29H-993.00",
+    "lai_xe": "Hoàng Văn Thế | Hoàng Anh Niên",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 62,
+    "sdt": "639606146988",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.83",
+    "lai_xe": "Vũ Quang Tùng | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 63,
+    "sdt": "639997987323",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21981026",
+    "bks": "50E-702.24",
+    "lai_xe": "Trần Đình Chiến",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 64,
+    "sdt": "639953291457",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.83",
+    "lai_xe": "Phan Anh Hiệp | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 65,
+    "sdt": "639953291457",
+    "ngay_van_hanh": "24/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Lê Văn Thu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 66,
+    "sdt": "601132283223",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980581",
+    "bks": "29E-192.71",
+    "lai_xe": "Đỗ Văn Vĩnh | Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 67,
+    "sdt": "639453164848",
+    "ngay_van_hanh": "10/04/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.23",
+    "lai_xe": "Phạm Doãn Bình | Nguyễn Mạnh Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 68,
+    "sdt": "639351137088",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-336.70",
+    "lai_xe": "Ninh Văn Tuệ",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 69,
+    "sdt": "639351137088",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-067.82",
+    "lai_xe": "Trần Văn Hiếu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 70,
+    "sdt": "31642912125",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Đinh Hà Ly",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 71,
+    "sdt": "817091011745",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-106.07",
+    "lai_xe": "Vũ Văn Tùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 72,
+    "sdt": "639354659574",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-079.90",
+    "lai_xe": "Nguyễn Văn Dương | Nguyễn Quốc Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 73,
+    "sdt": "639086969852",
+    "ngay_van_hanh": "14/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 74,
+    "sdt": "639176523078",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-360.50",
+    "lai_xe": "Nguyễn Hữu Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 75,
+    "sdt": "6285740000833",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 76,
+    "sdt": "6282273328587",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-337.13",
+    "lai_xe": "Nguyễn Văn Thạo | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 77,
+    "sdt": "919909415818",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "25879819",
+    "bks": "29E-133.71",
+    "lai_xe": "Trương Công Dương | Đoàn Bình Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 78,
+    "sdt": "66865428485",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-014.98",
+    "lai_xe": "Vương Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 79,
+    "sdt": "40722269390",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-489.31",
+    "lai_xe": "Đinh Văn Giang",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 80,
+    "sdt": "66645635364",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-079.90",
+    "lai_xe": "Nguyễn Văn Dương | Nguyễn Quốc Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 81,
+    "sdt": "66645635364",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-597.40",
+    "lai_xe": "Bùi Quang Tâm | Nguyễn Thanh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 82,
+    "sdt": "821054787593",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-528.94",
+    "lai_xe": "Nguyễn Ngọc Cửu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 83,
+    "sdt": "639177127187",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-597.40",
+    "lai_xe": "Nguyễn Thanh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 84,
+    "sdt": "60138091727",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "39060008",
+    "bks": "29E-446.42",
+    "lai_xe": "Đỗ Văn Quỳnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 85,
+    "sdt": "60138091727",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-528.94",
+    "lai_xe": "Nguyễn Ngọc Cửu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 86,
+    "sdt": "8201053116789",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": "Khong tim thay ve dung ngay 04/05/2026. Da chon ngay van hanh gan nhat: 2026-05-06. Cac ngay co ve: 2026-05-06"
+  },
+  {
+    "row_index": 87,
+    "sdt": "821023823102",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-079.90",
+    "lai_xe": "Nguyễn Văn Dương | Nguyễn Quốc Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 88,
+    "sdt": "639083788034",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-360.82",
+    "lai_xe": "Phạm Thành Trung | Phạm Tiến Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 89,
+    "sdt": "639083788034",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-340.17",
+    "lai_xe": "Đỗ Văn Cư",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 90,
+    "sdt": "84559124054",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980581",
+    "bks": "29H-993.00",
+    "lai_xe": "Hoàng Văn Thế | Hoàng Anh Niên",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 91,
+    "sdt": "84559124054",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-337.13",
+    "lai_xe": "Nguyễn Văn Thạo | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 92,
+    "sdt": "60179087596",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-337.13",
+    "lai_xe": "Nguyễn Văn Thạo | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 93,
+    "sdt": "60179087596",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-610.46",
+    "lai_xe": "Vũ Tiến Bẩy | Hà Văn Huỳnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 94,
+    "sdt": "639082983378",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-337.13",
+    "lai_xe": "Nguyễn Văn Thạo | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 95,
+    "sdt": "14165604516",
+    "ngay_van_hanh": "20/04/2026",
+    "trip_id": "33971113",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy | Nguyễn Đức Phượng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 96,
+    "sdt": "971503273928",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-192.54",
+    "lai_xe": "Nguyễn Huy Hoàng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 97,
+    "sdt": "639063542309",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-012.26",
+    "lai_xe": "Quách Tùng Lâm | Trần Tiến Trung",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 98,
+    "sdt": "639669912298",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "25879819",
+    "bks": "29E-133.71",
+    "lai_xe": "Trương Công Dương | Đoàn Bình Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 99,
+    "sdt": "639184829313",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-014.98",
+    "lai_xe": "Vương Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 100,
+    "sdt": "639184829313",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 101,
+    "sdt": "447376797771",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21981026",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 102,
+    "sdt": "6585093112",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 103,
+    "sdt": "6281316890919",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 104,
+    "sdt": "8201073946504",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 105,
+    "sdt": "8201073946504",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 106,
+    "sdt": "8618177129918",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "25879910",
+    "bks": "29E-360.82",
+    "lai_xe": "Bùi Văn Hợp | Phạm Tiến Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 107,
+    "sdt": "639955293506",
+    "ngay_van_hanh": "05/04/2026",
+    "trip_id": "21981026",
+    "bks": "50E-702.24",
+    "lai_xe": "Trần Đình Chiến",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 108,
+    "sdt": "97466485947",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-360.82",
+    "lai_xe": "Nhâm Gia Đạt | Phạm Tiến Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 109,
+    "sdt": "6590828333",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 110,
+    "sdt": "971567537336",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "25879819",
+    "bks": "29E-360.50",
+    "lai_xe": "Lê Thanh Hải | Nguyễn Hữu Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 111,
+    "sdt": "639474186439",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.96",
+    "lai_xe": "Phạm Văn Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 112,
+    "sdt": "639474186439",
+    "ngay_van_hanh": "04/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Văn Sơn | Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 113,
+    "sdt": "610491137760",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 114,
+    "sdt": "62818395840",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.23",
+    "lai_xe": "Phạm Doãn Bình",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 115,
+    "sdt": "639776427893",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-333.75",
+    "lai_xe": "Nguyễn Quang Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 116,
+    "sdt": "6590298529",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-337.13",
+    "lai_xe": "Phạm Thành Trung | Đào Ngọc Minh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 117,
+    "sdt": "8860989291988",
+    "ngay_van_hanh": "18/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 118,
+    "sdt": "639173220101",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "39060057",
+    "bks": "29E-489.31",
+    "lai_xe": "Đinh Văn Giang",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 119,
+    "sdt": "639173220101",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-074.57",
+    "lai_xe": "Phạm Đình Phơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 120,
+    "sdt": "919964863780",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "33971113",
+    "bks": "29K-019.50",
+    "lai_xe": "Quách Tùng Lâm | Lưu Văn Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 121,
+    "sdt": "306972756700",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.83",
+    "lai_xe": "Vũ Quang Tùng | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 122,
+    "sdt": "639216754698",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "25879910",
+    "bks": "29E-133.14",
+    "lai_xe": "Nguyễn Đình Tú | Vũ Đình Đông",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 123,
+    "sdt": "639272646183",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "39060008",
+    "bks": "29E-526.74",
+    "lai_xe": "Phan Văn Tuân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 124,
+    "sdt": "639611605759",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21980553",
+    "bks": "29H-993.09",
+    "lai_xe": "Bùi Văn Tâm | Trần Xuân Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 125,
+    "sdt": "639771070251",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 126,
+    "sdt": "8201027803890",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 127,
+    "sdt": "6596523109",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-597.40",
+    "lai_xe": "Nguyễn Thanh Tuấn | Phạm Văn Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 128,
+    "sdt": "6596523109",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-337.13",
+    "lai_xe": "Phạm Thành Trung | Đào Ngọc Minh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 129,
+    "sdt": "639684039898",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-337.13",
+    "lai_xe": "Đào Ngọc Minh | Trương Hoàng Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 130,
+    "sdt": "840902930738",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 131,
+    "sdt": "918498800138",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "33971011",
+    "bks": "29K-019.50",
+    "lai_xe": "Lưu Văn Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 132,
+    "sdt": "61416890006",
+    "ngay_van_hanh": "14/04/2026",
+    "trip_id": "25879819",
+    "bks": "29E-133.71",
+    "lai_xe": "Trương Công Dương | Đoàn Bình Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 133,
+    "sdt": "60195489041",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29H-952.86",
+    "lai_xe": "Nhâm Gia Đạt | Nguyễn Văn Hiệp",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 134,
+    "sdt": "818065915076",
+    "ngay_van_hanh": "03/05/2026",
+    "trip_id": "21980553",
+    "bks": "29E-608.29",
+    "lai_xe": "Đỗ Văn Thạch | Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 135,
+    "sdt": "639171156594",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-151.10",
+    "lai_xe": "Nguyễn Đình Văn | Vi Anh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 136,
+    "sdt": "639760353703",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "39060008",
+    "bks": "29E-526.74",
+    "lai_xe": "Phan Văn Tuân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 137,
+    "sdt": "639278653061",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.23",
+    "lai_xe": "Phan Anh Hiệp | Phạm Doãn Bình",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 138,
+    "sdt": "60125060502",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-074.57",
+    "lai_xe": "Hà Văn Huỳnh | Phạm Đình Phơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 139,
+    "sdt": "19703794618",
+    "ngay_van_hanh": "08/04/2026",
+    "trip_id": "33971113",
+    "bks": "29H-878.44",
+    "lai_xe": "Đinh Hà Ly | Nguyễn Đức Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 140,
+    "sdt": "639327950525",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-192.54",
+    "lai_xe": "Nguyễn Huy Hoàng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 141,
+    "sdt": "8201094666374",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 142,
+    "sdt": "639989717183",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-952.86",
+    "lai_xe": "Nhâm Gia Đạt | Nguyễn Văn Hiệp",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 143,
+    "sdt": "821037962621",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-483.14",
+    "lai_xe": "Phan Văn Tuân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 144,
+    "sdt": "639166147443",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 145,
+    "sdt": "6591904541",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-074.57",
+    "lai_xe": "Phạm Đình Phơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 146,
+    "sdt": "917439724950",
+    "ngay_van_hanh": "21/04/2026",
+    "trip_id": "39060057",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 147,
+    "sdt": "917439724950",
+    "ngay_van_hanh": "20/04/2026",
+    "trip_id": "33971011",
+    "bks": "29K-019.50",
+    "lai_xe": "Quách Tùng Lâm | Lưu Văn Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 148,
+    "sdt": "639190985136",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 149,
+    "sdt": "88697131529",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "25879819",
+    "bks": "29E-133.71",
+    "lai_xe": "Trương Công Dương | Đoàn Bình Định",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 150,
+    "sdt": "639103977730",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "39060057",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 151,
+    "sdt": "8107045089919",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 152,
+    "sdt": "610416146232",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 153,
+    "sdt": "60109337973",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-067.82",
+    "lai_xe": "Phạm Văn Hải | Trần Văn Hiếu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 154,
+    "sdt": "886979295928",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29K-079.90",
+    "lai_xe": "Nguyễn Văn Dương | Nguyễn Quốc Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 155,
+    "sdt": "919967069796",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-133.26",
+    "lai_xe": "Hà Văn Huỳnh | Nguyễn Văn Ban",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 156,
+    "sdt": "639455011922",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-014.98",
+    "lai_xe": "Phan Văn Tuân | Vương Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 157,
+    "sdt": "639691737917",
+    "ngay_van_hanh": "23/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 158,
+    "sdt": "6596291656",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 159,
+    "sdt": "84389006725",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "21980770",
+    "bks": "29E-360.50",
+    "lai_xe": "Nguyễn Hữu Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 160,
+    "sdt": "639178876885",
+    "ngay_van_hanh": "23/04/2026",
+    "trip_id": "33971011",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy | Nguyễn Đức Phượng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 161,
+    "sdt": "639178876885",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-340.17",
+    "lai_xe": "Nguyễn Ngọc Cửu | Nguyễn Tiến Trường",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 162,
+    "sdt": "8613774503505",
+    "ngay_van_hanh": "02/05/2026",
+    "trip_id": "39060057",
+    "bks": "29E-489.31",
+    "lai_xe": "Đinh Văn Giang",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 163,
+    "sdt": "821066155205",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21980553",
+    "bks": "29K-014.98",
+    "lai_xe": "Vương Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 164,
+    "sdt": "639305931561",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-342.96",
+    "lai_xe": "Phạm Quốc Hội",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 165,
+    "sdt": "639305931561",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-582.70",
+    "lai_xe": "Đỗ Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 166,
+    "sdt": "6597507574",
+    "ngay_van_hanh": "16/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-192.60",
+    "lai_xe": "Lê Ngọc Lân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 167,
+    "sdt": "639705664986",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.83",
+    "lai_xe": "Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 168,
+    "sdt": "639705664986",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-342.14",
+    "lai_xe": "Dương Văn Sơn | Nguyễn Bá Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 169,
+    "sdt": "818065915076",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29H-953.83",
+    "lai_xe": "Vũ Quang Tùng | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 170,
+    "sdt": "639152950021",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-014.98",
+    "lai_xe": "Vũ Quang Tùng | Vương Văn Quân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 171,
+    "sdt": "6586084394",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21980770",
+    "bks": "29H-953.83",
+    "lai_xe": "Vũ Quang Tùng | Phạm Trọng Khanh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 172,
+    "sdt": "33659460883",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-593.80",
+    "lai_xe": "Nguyễn Quang Huân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 173,
+    "sdt": "639398852950",
+    "ngay_van_hanh": "10/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-079.90",
+    "lai_xe": "Nguyễn Quốc Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 174,
+    "sdt": "639398852950",
+    "ngay_van_hanh": "14/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-019.50",
+    "lai_xe": "Lưu Văn Thắng | Nguyễn Mạnh Thắng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 175,
+    "sdt": "639292091077",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "21981026",
+    "bks": "29E-593.80",
+    "lai_xe": "Nguyễn Quang Huân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 176,
+    "sdt": "610431931371",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 177,
+    "sdt": "886939526990",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-151.10",
+    "lai_xe": "Nguyễn Đình Văn | Vi Anh Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 178,
+    "sdt": "886937156292",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-340.17",
+    "lai_xe": "Nguyễn Ngọc Cửu | Nguyễn Tiến Trường",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 179,
+    "sdt": "886937156292",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "39060057",
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "LOI_API2",
+    "ghi_chu": "Khong tim thay field. Keys root: ['message', 'data']"
+  },
+  {
+    "row_index": 180,
+    "sdt": "639952641159",
+    "ngay_van_hanh": "26/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-334.80",
+    "lai_xe": "Nguyễn Văn Đại",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 181,
+    "sdt": "639952641159",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21980770",
+    "bks": "29K-067.82",
+    "lai_xe": "Phạm Văn Hải | Trần Văn Hiếu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 182,
+    "sdt": "12048988778",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "33971113",
+    "bks": "29E-361.84",
+    "lai_xe": "Hà Văn Huỳnh | Lê Ngọc Sơn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 183,
+    "sdt": "639163932658",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-323.93",
+    "lai_xe": "Đặng Văn Thế",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 184,
+    "sdt": "639163932658",
+    "ngay_van_hanh": "27/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-109.65",
+    "lai_xe": "Nguyễn Văn Thêm | Văn Đình Lý",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 185,
+    "sdt": "917416800665",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "33971011",
+    "bks": "29E-328.67",
+    "lai_xe": "Nguyễn Bá Sơn | Nguyễn Văn Vinh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 186,
+    "sdt": "639062806009",
+    "ngay_van_hanh": "24/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-192.71",
+    "lai_xe": "Phạm Văn Hưng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 187,
+    "sdt": "821048527911",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-067.82",
+    "lai_xe": "Trần Văn Hiếu",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 188,
+    "sdt": "639491147574",
+    "ngay_van_hanh": "20/04/2026",
+    "trip_id": "33971011",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy | Nguyễn Đức Phượng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 189,
+    "sdt": "639491147574",
+    "ngay_van_hanh": "22/04/2026",
+    "trip_id": "21980553",
+    "bks": "29H-993.09",
+    "lai_xe": "Bùi Văn Tâm | Trần Xuân Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 190,
+    "sdt": "821062722357",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-326.06",
+    "lai_xe": "Đỗ Văn Vĩnh | Trịnh Đức Tuấn",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 191,
+    "sdt": "639260762235",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 192,
+    "sdt": "971562406139",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "39060008",
+    "bks": "29E-489.31",
+    "lai_xe": "Đinh Văn Giang",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 193,
+    "sdt": "8107090643557",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": null,
+    "bks": null,
+    "lai_xe": null,
+    "trang_thai": "KHONG_CO_VE",
+    "ghi_chu": "Khong tim thay ve theo SDT"
+  },
+  {
+    "row_index": 194,
+    "sdt": "16265339008",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-334.80",
+    "lai_xe": "Nguyễn Văn Đại",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 195,
+    "sdt": "4915237806009",
+    "ngay_van_hanh": "23/04/2026",
+    "trip_id": "21980770",
+    "bks": "29E-192.51",
+    "lai_xe": "Đỗ Văn Phương | Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 196,
+    "sdt": "639278653061",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29E-610.46",
+    "lai_xe": "Chu Văn Tạo",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 197,
+    "sdt": "821073828833",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-018.85",
+    "lai_xe": "Nguyễn Quang Nghĩa",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 198,
+    "sdt": "639155307047",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21981026",
+    "bks": "29H-952.86",
+    "lai_xe": "Nguyễn Văn Hiệp | Nguyễn Thanh Tĩnh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 199,
+    "sdt": "19497631094",
+    "ngay_van_hanh": "13/04/2026",
+    "trip_id": "21980581",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy | Nguyễn Đức Phượng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 200,
+    "sdt": "639357352721",
+    "ngay_van_hanh": "14/04/2026",
+    "trip_id": "21981026",
+    "bks": "29K-026.00",
+    "lai_xe": "Nguyễn Văn Hưng | Tạ Văn Binh",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 201,
+    "sdt": "639357352721",
+    "ngay_van_hanh": "16/04/2026",
+    "trip_id": "21980553",
+    "bks": "29H-878.44",
+    "lai_xe": "Nguyễn Văn Thêm | Đinh Hà Ly",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 202,
+    "sdt": "31640528363",
+    "ngay_van_hanh": "06/05/2026",
+    "trip_id": "25879910",
+    "bks": "29E-610.46",
+    "lai_xe": "Nguyễn Văn Cường | Vũ Tiến Bẩy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 204,
+    "sdt": "61478188410",
+    "ngay_van_hanh": "08/05/2026",
+    "trip_id": "25879910",
+    "bks": "29E-361.26",
+    "lai_xe": "Phạm Ngọc Dương | Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 208,
+    "sdt": "15863128309",
+    "ngay_van_hanh": "05/05/2026",
+    "trip_id": "25879819",
+    "bks": "29E-133.21",
+    "lai_xe": "Vũ Hoàn Sơn | Hoàng Đình Năm",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 209,
+    "sdt": "33618143103",
+    "ngay_van_hanh": "01/05/2026",
+    "trip_id": "26973628",
+    "bks": "29E-333.75",
+    "lai_xe": "Nguyễn Duy Linh | Nguyễn Quang Huy",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 211,
+    "sdt": "33659576490",
+    "ngay_van_hanh": "25/04/2026",
+    "trip_id": "21980553",
+    "bks": "29H-953.15",
+    "lai_xe": "Đặng Thế Huy | Phạm Hồng Thái",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 212,
+    "sdt": "4917684359032",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "26973575",
+    "bks": "29H-878.44",
+    "lai_xe": "Nguyễn Chí Công | Bùi Quang Tâm",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 214,
+    "sdt": "61406071992",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "21980581",
+    "bks": "29H-993.00",
+    "lai_xe": "Hoàng Văn Thế | Hoàng Anh Niên",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 215,
+    "sdt": "972546552446",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "21980553",
+    "bks": "29H-993.00",
+    "lai_xe": "Hoàng Văn Thế | Hoàng Anh Niên",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 216,
+    "sdt": "41772939372",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "25879819",
+    "bks": "29E-192.60",
+    "lai_xe": "Vũ Văn Tùng | Lê Ngọc Lân",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 217,
+    "sdt": "79150548368",
+    "ngay_van_hanh": "30/04/2026",
+    "trip_id": "25879910",
+    "bks": "29E-360.82",
+    "lai_xe": "Lại Hồng Trường | Phạm Tiến Dũng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 218,
+    "sdt": "32475902328",
+    "ngay_van_hanh": "29/04/2026",
+    "trip_id": "39060008",
+    "bks": "29E-482.80",
+    "lai_xe": "Hoàng Mạnh Hùng",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  },
+  {
+    "row_index": 219,
+    "sdt": "4915202907290",
+    "ngay_van_hanh": "28/04/2026",
+    "trip_id": "26973628",
+    "bks": "29E-106.07",
+    "lai_xe": "Lê Văn Thạo | Thi Văn Nam",
+    "trang_thai": "OK",
+    "ghi_chu": null
+  }
+]

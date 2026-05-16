@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trip Range Export</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Trip range export</p>
+        <h1>Chon ngay va tuyen de lay toan bo chuyen xe</h1>
+        <p class="lede">Workflow moi chi giu lai 3 buoc: nap danh sach tuyen, chon tuyen, lay JSON theo khoang ngay.</p>
+      </section>
+
+      <section class="card">
+        <label>
+          Backend URL
+          <input id="backendUrl" type="url" placeholder="http://127.0.0.1:8000" />
+        </label>
+
+        <label>
+          API Key
+          <input id="apiKey" type="password" placeholder="De trong neu dung localhost" />
+        </label>
+
+        <div class="token-box">
+          <div class="token-head">
+            <span>Authorization</span>
+            <button id="refreshToken" type="button">Refresh</button>
+          </div>
+          <textarea id="authToken" rows="4" placeholder="Token se tu dong cap nhat khi co request tren Network"></textarea>
+          <p id="tokenMeta" class="meta">Chua co token duoc bat.</p>
+        </div>
+
+        <div class="route-toolbar">
+          <label class="route-label">
+            Tuyen xe
+            <select id="routeSelect">
+              <option value="">Chua tai danh sach tuyen</option>
+            </select>
+          </label>
+          <button id="loadRoutes" class="ghost" type="button">Tai danh sach tuyen</button>
+        </div>
+
+        <div class="grid">
+          <label>
+            Tu ngay
+            <input id="rangeFromDate" type="date" />
+          </label>
+          <label>
+            Den ngay
+            <input id="rangeToDate" type="date" />
+          </label>
+        </div>
+
+        <button id="runTripRangeSummary" class="primary" type="button">Lay toan bo chuyen xe theo JSON</button>
+      </section>
+
+      <section class="card output-card">
+        <div class="token-head">
+          <span>Ket qua</span>
+          <div class="action-row">
+            <button id="copyJson" type="button">Copy JSON</button>
+            <button id="pushToSheet" type="button" class="ghost">Day len Google Sheet</button>
+          </div>
+        </div>
+        <pre id="output">Chua co du lieu.</pre>
+      </section>
+
+      <section class="card">
+        <label>
+          Google Sheets Web App URL
+          <input id="sheetsWebAppUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <p class="meta">Dan URL tu Apps Script da deploy de tu dong ghi du lieu vao Google Sheet.</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

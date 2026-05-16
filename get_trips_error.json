@@ -1,0 +1,18 @@
+{
+  "status_code": 400,
+  "reason": "Bad Request",
+  "url": "https://nhaxe.vexere.com/api/v1/trip/get_trips?comp_id=46249&fields=Id%2CName%2CInfo%2CSeatTemplateInfo%2CFareInfo%2CStatusInfo%2CBaseId%2CType%2CTime%2CAlias%2CTeamInfo%2CVehicleInfo%2CFromArea%2CToArea%2CNote%2CRouteInfo%2CSeatSummaryInfo%2CTotalSeats%2CClosedStatus%2CPassengerMoney%2CProductMoney%2CFeeMoney%2CBranchReceiveProduct%2CRealDepartureTime%2CPickedPointsInfo%2CTransferPointsInfo%2CNewFare%2CDisplayOrder%2CDescription%2CTotalBookedSeats%2CTotalPaidSeats%2CDeposit%2CContractNumber%2CExtraNote%2CSeatTemplateName%2CTotalValidSeats%2CIsContractedBus%2CSeatTemplateId%2CPassengerProductMoney%2CPickupPassengerNumber%2CPickupPassengerMoney%2CPassengerPreOrderNumber%2CPassengerPreOrderMoney%2CUsingSpecialLayout%2CTrip_Statistic_REMOVED%2CIsEnhanced%2CVehicleId%2CFirstDriverId%2CSecondDriverId%2CThirdDriverId%2CFirstAssistantId%2CSecondAssistantId%2CThirdAssistantId%2CCode%2CDefaultTeamInfo%2CUsePhoneNumberWhenAssign%2CIsCustomerTrip%2CIsCommodityTrip%2CContractedBusMoney%2CRevenuesInfo%2CSeatPolicyInfo%2CIsPrgUpdatedDate%2CIsPrgHistoryInfo%2CBusinessType%2CDefaultTripMetadata%2CArrivalTime%2COfficialTime&date=14-05-2026&trip_id%5B%5D=21980581&trip_id%5B%5D=21981026&trip_id%5B%5D=26858352&trip_id%5B%5D=30315817&trip_id%5B%5D=33971011&trip_id%5B%5D=39060008&is_show_on_bks=1",
+  "response_headers": {
+    "Server": "nginx",
+    "Date": "Fri, 15 May 2026 18:50:22 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "47",
+    "Connection": "keep-alive",
+    "X-Powered-By": "Express",
+    "Content-Language": "vi",
+    "WWW-Authenticate": "Basic realm=\"Users\"",
+    "ETag": "W/\"2f-i3wapu1R89VZ6KxEhCLIz7giTRc\"",
+    "Vary": "Accept-Encoding"
+  },
+  "body_text": "{\"error\":{\"code\":401,\"message\":\"Unauthorized\"}}"
+}

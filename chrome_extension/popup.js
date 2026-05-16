@@ -1,0 +1,611 @@
+const DEFAULT_BACKEND_URL = "http://127.0.0.1:8000";
+const DEFAULT_OUTPUT_TEXT = "Chua co du lieu.";
+const ROUTE_ALL_VALUE = "__all__";
+
+const backendUrlInput = document.getElementById("backendUrl");
+const apiKeyInput = document.getElementById("apiKey");
+const authTokenInput = document.getElementById("authToken");
+const tokenMeta = document.getElementById("tokenMeta");
+const routeSelect = document.getElementById("routeSelect");
+const rangeFromDateInput = document.getElementById("rangeFromDate");
+const rangeToDateInput = document.getElementById("rangeToDate");
+const output = document.getElementById("output");
+const loadRoutesButton = document.getElementById("loadRoutes");
+const runTripRangeSummaryButton = document.getElementById("runTripRangeSummary");
+const refreshTokenButton = document.getElementById("refreshToken");
+const copyJsonButton = document.getElementById("copyJson");
+const pushToSheetButton = document.getElementById("pushToSheet");
+const sheetsWebAppUrlInput = document.getElementById("sheetsWebAppUrl");
+
+let lastJsonText = "";
+let routeCatalog = [];
+
+function getTodayValue() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function toDateInputValue(value) {
+  const text = String(value || "").trim();
+  if (!text) {
+    return "";
+  }
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    return text;
+  }
+
+  const match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (match) {
+    const [, dd, mm, yyyy] = match;
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  return "";
+}
+
+function toDisplayDateValue(value) {
+  const text = String(value || "").trim();
+  if (!text) {
+    return "";
+  }
+
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) {
+    return text;
+  }
+
+  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (match) {
+    const [, yyyy, mm, dd] = match;
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  return text;
+}
+
+function renderOutput(value) {
+  lastJsonText = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  output.textContent = lastJsonText;
+}
+
+function saveState() {
+  chrome.storage.local.set({
+    backendUrl: backendUrlInput.value.trim() || DEFAULT_BACKEND_URL,
+    apiKey: apiKeyInput.value.trim(),
+    authTokenManual: authTokenInput.value.trim(),
+    routeSelectionValue: routeSelect.value || ROUTE_ALL_VALUE,
+    rangeFromDate: toDisplayDateValue(rangeFromDateInput.value.trim()),
+    rangeToDate: toDisplayDateValue(rangeToDateInput.value.trim()),
+    sheetsWebAppUrl: sheetsWebAppUrlInput.value.trim(),
+  });
+}
+
+function getCapturedTripContext() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(["tripApiContext"], (items) => {
+      resolve(items.tripApiContext || null);
+    });
+  });
+}
+
+function parseAreaName(areaInfo) {
+  if (areaInfo === null || areaInfo === undefined) {
+    return null;
+  }
+
+  const text = String(areaInfo).trim();
+  if (!text) {
+    return null;
+  }
+
+  const parts = text.split("|");
+  if (parts.length >= 4) {
+    return parts[3].trim() || null;
+  }
+
+  return text;
+}
+
+function firstStringByKeys(obj, keys) {
+  if (!obj || typeof obj !== "object") {
+    return null;
+  }
+
+  for (const key of keys) {
+    if (obj[key] !== undefined && obj[key] !== null) {
+      const text = String(obj[key]).trim();
+      if (text) {
+        return text;
+      }
+    }
+  }
+
+  return null;
+}
+
+function extractRoutePair(routeItem) {
+  const fromIdRaw = routeItem.from_id ?? routeItem.fromId ?? routeItem.origin_id ?? routeItem.originId;
+  const toIdRaw = routeItem.to_id ?? routeItem.toId ?? routeItem.destination_id ?? routeItem.destinationId;
+  const routeIdRaw = routeItem.route_id ?? routeItem.routeId ?? routeItem.id;
+  const fromId = Number.isFinite(Number(fromIdRaw)) ? Number(fromIdRaw) : null;
+  const toId = Number.isFinite(Number(toIdRaw)) ? Number(toIdRaw) : null;
+  const routeId = Number.isFinite(Number(routeIdRaw)) ? Number(routeIdRaw) : null;
+
+  const fromText = firstStringByKeys(routeItem, [
+    "from_name",
+    "from",
+    "origin_name",
+    "departure_name",
+    "start_point",
+    "from_area_name",
+    "fromAreaName",
+  ]);
+  const toText = firstStringByKeys(routeItem, [
+    "to_name",
+    "to",
+    "destination_name",
+    "arrival_name",
+    "end_point",
+    "to_area_name",
+    "toAreaName",
+  ]);
+  let routeName = firstStringByKeys(routeItem, ["name", "route_name", "route", "line_name"]);
+
+  if (!routeName && fromText && toText) {
+    routeName = `${fromText} - ${toText}`;
+  }
+
+  let inferredFrom = fromText;
+  let inferredTo = toText;
+  if ((!inferredFrom || !inferredTo) && routeName) {
+    const parts = routeName.split(/\s*-\s*|\s*->\s*|\s*=>\s*/);
+    if (parts.length >= 2) {
+      if (!inferredFrom) {
+        inferredFrom = parts[0].trim() || null;
+      }
+      if (!inferredTo) {
+        inferredTo = parts[1].trim() || null;
+      }
+    }
+  }
+
+  return {
+    fromText: inferredFrom,
+    toText: inferredTo,
+    routeName,
+    fromId,
+    toId,
+    routeId,
+  };
+}
+
+function deepFindArray(payload) {
+  if (Array.isArray(payload)) {
+    return payload;
+  }
+
+  if (!payload || typeof payload !== "object") {
+    return [];
+  }
+
+  const commonCandidates = [payload.items, payload.routes, payload.data, payload.result];
+  for (const candidate of commonCandidates) {
+    if (Array.isArray(candidate)) {
+      return candidate;
+    }
+  }
+
+  for (const value of Object.values(payload)) {
+    const found = deepFindArray(value);
+    if (Array.isArray(found) && found.length > 0) {
+      return found;
+    }
+  }
+
+  return [];
+}
+
+function normalizeTripRows(responseData) {
+  const candidates = [responseData?.data?.data?.data, responseData?.data?.data, responseData?.data];
+
+  for (const candidate of candidates) {
+    if (!Array.isArray(candidate)) {
+      continue;
+    }
+
+    if (candidate.length === 0) {
+      return [];
+    }
+
+    if (Array.isArray(candidate[0])) {
+      return candidate;
+    }
+  }
+
+  return [];
+}
+
+function buildRouteOptionValue(route) {
+  return JSON.stringify({
+    fromText: route.fromText || "",
+    toText: route.toText || "",
+    routeName: route.routeName || "",
+    fromId: Number.isFinite(Number(route.fromId)) ? Number(route.fromId) : null,
+    toId: Number.isFinite(Number(route.toId)) ? Number(route.toId) : null,
+    routeId: Number.isFinite(Number(route.routeId)) ? Number(route.routeId) : null,
+  });
+}
+
+function parseRouteOptionValue(value) {
+  if (!value || value === ROUTE_ALL_VALUE) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(value);
+    return {
+      fromText: typeof parsed.fromText === "string" ? parsed.fromText : "",
+      toText: typeof parsed.toText === "string" ? parsed.toText : "",
+      routeName: typeof parsed.routeName === "string" ? parsed.routeName : "",
+      fromId: Number.isFinite(Number(parsed.fromId)) ? Number(parsed.fromId) : null,
+      toId: Number.isFinite(Number(parsed.toId)) ? Number(parsed.toId) : null,
+      routeId: Number.isFinite(Number(parsed.routeId)) ? Number(parsed.routeId) : null,
+    };
+  } catch (_error) {
+    return null;
+  }
+}
+
+function buildRouteCatalog(routeItems) {
+  const seen = new Set();
+  const routes = [];
+
+  for (const routeItem of routeItems) {
+    if (!routeItem || typeof routeItem !== "object") {
+      continue;
+    }
+
+    const pair = extractRoutePair(routeItem);
+    const label = pair.routeName || [pair.fromText, pair.toText].filter(Boolean).join(" - ");
+    if (!label) {
+      continue;
+    }
+
+    const value = buildRouteOptionValue(pair);
+    if (seen.has(value)) {
+      continue;
+    }
+    seen.add(value);
+
+    routes.push({
+      ...pair,
+      label,
+      value,
+    });
+  }
+
+  routes.sort((left, right) => left.label.localeCompare(right.label, "vi"));
+  return routes;
+}
+
+function populateRouteSelect(selectedValue) {
+  const currentValue = selectedValue || routeSelect.value || ROUTE_ALL_VALUE;
+  routeSelect.textContent = "";
+
+  const allOption = document.createElement("option");
+  allOption.value = ROUTE_ALL_VALUE;
+  allOption.textContent = "Tat ca tuyen";
+  routeSelect.appendChild(allOption);
+
+  if (routeCatalog.length === 0) {
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Chua tai danh sach tuyen";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    routeSelect.appendChild(placeholder);
+    routeSelect.disabled = true;
+    return;
+  }
+
+  routeSelect.disabled = false;
+  for (const route of routeCatalog) {
+    const option = document.createElement("option");
+    option.value = route.value;
+    option.textContent = route.label;
+    routeSelect.appendChild(option);
+  }
+
+  const availableValues = new Set([ROUTE_ALL_VALUE, ...routeCatalog.map((route) => route.value)]);
+  routeSelect.value = availableValues.has(currentValue) ? currentValue : ROUTE_ALL_VALUE;
+}
+
+function getSelectedRoutePayload() {
+  const selectedValue = routeSelect.value;
+  if (!selectedValue || selectedValue === ROUTE_ALL_VALUE) {
+    return {
+      route_from: "all",
+      route_to: "all",
+      route_from_id: null,
+      route_to_id: null,
+      route_id: null,
+      route_label: "Tat ca tuyen",
+    };
+  }
+
+  const route = parseRouteOptionValue(selectedValue);
+  if (!route) {
+    return null;
+  }
+
+  return {
+    route_from: route.fromText || "all",
+    route_to: route.toText || "all",
+    route_from_id: route.fromId,
+    route_to_id: route.toId,
+    route_id: route.routeId,
+    route_label: route.routeName || [route.fromText, route.toText].filter(Boolean).join(" - ") || "Tuyen da chon",
+  };
+}
+
+function refreshTokenFromStorage() {
+  chrome.storage.local.get(
+    [
+      "authToken",
+      "authTokenUpdatedAt",
+      "authTokenSourceUrl",
+      "authTokenManual",
+      "backendUrl",
+      "apiKey",
+      "routeSelectionValue",
+      "rangeFromDate",
+      "rangeToDate",
+      "tripApiContext",
+      "lastRoutesRaw",
+      "sheetsWebAppUrl",
+    ],
+    (items) => {
+      backendUrlInput.value = items.backendUrl || DEFAULT_BACKEND_URL;
+      apiKeyInput.value = items.apiKey || "";
+      authTokenInput.value = items.authTokenManual || items.authToken || "";
+      rangeFromDateInput.value = toDateInputValue(items.rangeFromDate) || getTodayValue();
+      rangeToDateInput.value = toDateInputValue(items.rangeToDate) || getTodayValue();
+      sheetsWebAppUrlInput.value = items.sheetsWebAppUrl || "";
+        ? `Token da bat luc ${items.authTokenUpdatedAt || "khong ro"}`
+        : "Chua co Authorization";
+      const rawUpdatedAt = items.tripApiContext?.updatedAt || "chua bat request get_trips";
+      tokenMeta.textContent = `${tokenPart}; get_trips RAW: ${rawUpdatedAt}`;
+    }
+  );
+}
+
+async function loadRoutesFromBackend() {
+  const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
+  const authToken = authTokenInput.value.trim();
+  const context = await getCapturedTripContext();
+
+  if (!authToken) {
+    renderOutput({
+      error: "Chua co Authorization.",
+      hint: "Mo trang nha xe va bam Refresh de lay token truoc khi tai danh sach tuyen.",
+    });
+    return;
+  }
+
+  loadRoutesButton.disabled = true;
+  loadRoutesButton.textContent = "Dang tai danh sach tuyen...";
+
+  try {
+    const response = await fetch(`${backendUrl.replace(/\/$/,"")}/routes-raw`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKeyInput.value.trim() ? { "X-API-Key": apiKeyInput.value.trim() } : {}),
+      },
+      body: JSON.stringify({
+        auth_token: authToken,
+        context_url: context?.url || null,
+        headers: {
+          ...(context?.headers || {}),
+          Authorization: authToken,
+        },
+      }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      const detail = data?.detail;
+      if (typeof detail === "string") {
+        throw new Error(detail);
+      }
+
+      if (detail && typeof detail === "object") {
+        throw new Error(detail.message || `HTTP ${response.status}`);
+      }
+
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const routeItems = deepFindArray(data?.data);
+    routeCatalog = buildRouteCatalog(routeItems);
+
+    if (routeCatalog.length === 0) {
+      throw new Error("Khong tim thay du lieu tuyen. Vui long tai lai trang nha xe de cap nhat context.");
+    }
+
+    const savedSelection = await new Promise((resolve) => {
+      chrome.storage.local.get(["routeSelectionValue"], (items) => {
+        resolve(items.routeSelectionValue || ROUTE_ALL_VALUE);
+      });
+    });
+    populateRouteSelect(savedSelection);
+
+    saveState();
+    renderOutput({
+      message: "Da tai danh sach tuyen thanh cong.",
+      route_count: routeCatalog.length,
+      data,
+    });
+    chrome.storage.local.set({ lastRoutesRaw: data });
+  } catch (error) {
+    renderOutput({ error: error.message || String(error) });
+  } finally {
+    loadRoutesButton.disabled = false;
+    loadRoutesButton.textContent = "Tai danh sach tuyen";
+  }
+}
+
+async function runTripRangeSummary() {
+  const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
+  const authToken = authTokenInput.value.trim();
+  const context = await getCapturedTripContext();
+  const fromDate = rangeFromDateInput.value.trim();
+  const toDate = rangeToDateInput.value.trim();
+  const selectedRoute = getSelectedRoutePayload();
+
+  if (!fromDate || !toDate) {
+    renderOutput({ error: "Vui long chon tu ngay va den ngay." });
+    return;
+  }
+
+  if (!selectedRoute) {
+    renderOutput({ error: "Vui long chon tuyen xe sau khi tai danh sach tuyen." });
+    return;
+  }
+
+  if (!context || !context.url || !context.headers) {
+    renderOutput({
+      error: "Chua bat duoc request get_trips tu trang nha xe.",
+      hint: "Mo nhaxe.vexere.com, tai lai trang danh sach chuyen va bam Refresh truoc khi Lay JSON.",
+    });
+    return;
+  }
+
+  runTripRangeSummaryButton.disabled = true;
+  runTripRangeSummaryButton.textContent = "Dang lay JSON...";
+
+  try {
+    const response = await fetch(`${backendUrl.replace(/\/$/,"")}/trip-summary-range`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKeyInput.value.trim() ? { "X-API-Key": apiKeyInput.value.trim() } : {}),
+      },
+      body: JSON.stringify({
+        from_date: fromDate,
+        to_date: toDate,
+        route_from: selectedRoute.route_from,
+        route_to: selectedRoute.route_to,
+        route_from_id: selectedRoute.route_from_id,
+        route_to_id: selectedRoute.route_to_id,
+        route_id: selectedRoute.route_id,
+        auth_token: authToken || null,
+        context_url: context?.url || null,
+        headers: {
+          ...(context?.headers || {}),
+          ...(authToken ? { Authorization: authToken } : {}),
+        },
+      }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail || `HTTP ${response.status}`);
+    }
+
+    renderOutput(data);
+    chrome.storage.local.set({ lastTripRangeSummary: data });
+  } catch (error) {
+    renderOutput({ error: error.message || String(error) });
+  } finally {
+    runTripRangeSummaryButton.disabled = false;
+    runTripRangeSummaryButton.textContent = "Lay toan bo chuyen xe theo JSON";
+  }
+}
+
+async function pushToSheet() {
+  const sheetsUrl = sheetsWebAppUrlInput.value.trim();
+  if (!sheetsUrl) {
+    renderOutput({ error: "Chua co Google Sheets Web App URL. Vui long nhap URL Apps Script." });
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse(lastJsonText);
+  } catch (_e) {
+    renderOutput({ error: "Chua co du lieu JSON hop le de day len Sheet. Hay lay du lieu truoc." });
+    return;
+  }
+
+  if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+    renderOutput({ error: "Du lieu trong hoac khong co items. Hay lay du lieu truoc." });
+    return;
+  }
+
+  pushToSheetButton.disabled = true;
+  pushToSheetButton.textContent = "Dang day len Sheet...";
+
+  try {
+    const response = await fetch(sheetsUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        from_date: data.from_date,
+        to_date: data.to_date,
+        items: data.items,
+      }),
+    });
+
+    const text = await response.text();
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch (_e) {
+      result = { message: text };
+    }
+
+    if (!response.ok || result.status === "error") {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+
+    renderOutput({ success: true, message: result.message || "Da day du lieu len Google Sheet thanh cong.", rows_written: result.rows_written });
+  } catch (error) {
+    renderOutput({ error: `Khong the day len Sheet: ${error.message || String(error)}` });
+  } finally {
+    pushToSheetButton.disabled = false;
+    pushToSheetButton.textContent = "Day len Google Sheet";
+  }
+}
+
+function onFieldChange() {
+  saveState();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  refreshTokenFromStorage();
+  renderOutput(DEFAULT_OUTPUT_TEXT);
+});
+
+backendUrlInput.addEventListener("change", onFieldChange);
+apiKeyInput.addEventListener("change", onFieldChange);
+authTokenInput.addEventListener("change", onFieldChange);
+routeSelect.addEventListener("change", onFieldChange);
+rangeFromDateInput.addEventListener("change", onFieldChange);
+rangeToDateInput.addEventListener("change", onFieldChange);
+sheetsWebAppUrlInput.addEventListener("change", onFieldChange);
+
+refreshTokenButton.addEventListener("click", refreshTokenFromStorage);
+loadRoutesButton.addEventListener("click", loadRoutesFromBackend);
+runTripRangeSummaryButton.addEventListener("click", runTripRangeSummary);
+pushToSheetButton.addEventListener("click", pushToSheet);
+copyJsonButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(lastJsonText || output.textContent || "");
+    copyJsonButton.textContent = "Da copy";
+    setTimeout(() => {
+      copyJsonButton.textContent = "Copy JSON";
+    }, 1200);
+  } catch (error) {
+    renderOutput({ error: error.message || String(error) });
+  }
+});

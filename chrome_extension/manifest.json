@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Trip Range Export",
+  "version": "1.0.1",
+  "description": "Chon tuyen va khoang ngay de xuat toan bo chuyen xe dang JSON tu API local.",
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://*.vexere.com/*",
+    "https://vexere.com/*",
+    "https://*.railway.app/*",
+    "https://*.up.railway.app/*",
+    "https://*.render.com/*",
+    "https://*.fly.dev/*",
+    "https://script.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.vexere.com/*",
+        "https://vexere.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-hook.js"],
+      "matches": [
+        "https://*.vexere.com/*",
+        "https://vexere.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Trip Range Export",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

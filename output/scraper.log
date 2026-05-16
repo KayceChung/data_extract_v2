@@ -1,0 +1,32 @@
+11:33:33 [INFO] Bat dau xu ly file: input/input_cleaned.xlsx
+11:33:33 [ERROR] Khong the doc file Excel: [Errno 2] No such file or directory: 'input/input_cleaned.xlsx'
+Traceback (most recent call last):
+  File "c:/Users/chung/Downloads/Thảo Nhi Test #3/scraper_nha_xe/main.py", line 64, in run
+    df = doc_excel(Config.INPUT_FILE)
+  File "c:\Users\chung\Downloads\Thảo Nhi Test #3\scraper_nha_xe\file_handler.py", line 20, in doc_excel
+    df = pd.read_excel(path)
+  File "C:\Users\chung\Downloads\Thảo Nhi Test #3\.venv\lib\site-packages\pandas\io\excel\_base.py", line 478, in read_excel
+    io = ExcelFile(io, storage_options=storage_options, engine=engine)
+  File "C:\Users\chung\Downloads\Thảo Nhi Test #3\.venv\lib\site-packages\pandas\io\excel\_base.py", line 1496, in __init__
+    ext = inspect_excel_format(
+  File "C:\Users\chung\Downloads\Thảo Nhi Test #3\.venv\lib\site-packages\pandas\io\excel\_base.py", line 1371, in inspect_excel_format
+    with get_handle(
+  File "C:\Users\chung\Downloads\Thảo Nhi Test #3\.venv\lib\site-packages\pandas\io\common.py", line 868, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'input/input_cleaned.xlsx'
+01:07:31 [INFO] Bat dau xu ly file: input/input_cleaned.xlsx
+01:07:31 [ERROR] Khong the doc file Excel: [Errno 2] No such file or directory: 'input/input_cleaned.xlsx'
+Traceback (most recent call last):
+  File ".\scraper_nha_xe\main.py", line 67, in run
+    df = doc_excel(Config.INPUT_FILE)
+  File "C:\Users\chung\Downloads\Thảo Nhi Test #3\scraper_nha_xe\file_handler.py", line 20, in doc_excel
+    df = pd.read_excel(path)
+  File "C:\Users\chung\AppData\Roaming\Python\Python38\site-packages\pandas\io\excel\_base.py", line 478, in read_excel
+    io = ExcelFile(io, storage_options=storage_options, engine=engine)
+  File "C:\Users\chung\AppData\Roaming\Python\Python38\site-packages\pandas\io\excel\_base.py", line 1496, in __init__
+    ext = inspect_excel_format(
+  File "C:\Users\chung\AppData\Roaming\Python\Python38\site-packages\pandas\io\excel\_base.py", line 1371, in inspect_excel_format
+    with get_handle(
+  File "C:\Users\chung\AppData\Roaming\Python\Python38\site-packages\pandas\io\common.py", line 868, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'input/input_cleaned.xlsx'
