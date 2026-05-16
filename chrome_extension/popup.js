@@ -367,10 +367,14 @@ function refreshTokenFromStorage() {
     (items) => {
       backendUrlInput.value = items.backendUrl || DEFAULT_BACKEND_URL;
       apiKeyInput.value = items.apiKey || "";
-      authTokenInput.value = items.authTokenManual || items.authToken || "";
+      const contextHeaders = items.tripApiContext?.headers || {};
+      const contextToken = contextHeaders.Authorization || contextHeaders.authorization || "";
+      const resolvedToken = items.authTokenManual || items.authToken || contextToken || "";
+      authTokenInput.value = resolvedToken;
       rangeFromDateInput.value = toDateInputValue(items.rangeFromDate) || getTodayValue();
       rangeToDateInput.value = toDateInputValue(items.rangeToDate) || getTodayValue();
       sheetsWebAppUrlInput.value = items.sheetsWebAppUrl || DEFAULT_SHEETS_WEB_APP_URL;
+      const tokenPart = resolvedToken
         ? `Token da bat luc ${items.authTokenUpdatedAt || "khong ro"}`
         : "Chua co Authorization";
       const rawUpdatedAt = items.tripApiContext?.updatedAt || "chua bat request get_trips";
@@ -381,8 +385,9 @@ function refreshTokenFromStorage() {
 
 async function loadRoutesFromBackend() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  const authToken = authTokenInput.value.trim();
   const context = await getCapturedTripContext();
+  const contextToken = context?.headers?.Authorization || context?.headers?.authorization || "";
+  const authToken = authTokenInput.value.trim() || contextToken;
 
   if (!authToken) {
     renderOutput({
@@ -457,8 +462,9 @@ async function loadRoutesFromBackend() {
 
 async function runTripRangeSummary() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  const authToken = authTokenInput.value.trim();
   const context = await getCapturedTripContext();
+  const contextToken = context?.headers?.Authorization || context?.headers?.authorization || "";
+  const authToken = authTokenInput.value.trim() || contextToken;
   const fromDate = rangeFromDateInput.value.trim();
   const toDate = rangeToDateInput.value.trim();
   const selectedRoute = getSelectedRoutePayload();

@@ -37,7 +37,9 @@
       return false;
     }
 
-    return url.includes(TRIP_API_PATH);
+    const headerMap = headers && typeof headers === "object" ? headers : {};
+    const hasAuthorization = Boolean(headerMap.Authorization || headerMap.authorization);
+    return url.includes(TRIP_API_PATH) || hasAuthorization;
   }
 
   function emit(url, headers) {
