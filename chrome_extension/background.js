@@ -98,7 +98,7 @@ chrome.webRequest.onBeforeSendHeaders.addListener(
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.local.get(["authToken", "backendUrl", "tripApiContext"], (items) => {
     chrome.storage.local.set({
-      backendUrl: items.backendUrl || "http://127.0.0.1:8000",
+      backendUrl: items.backendUrl || "https://employeesactivities-production.up.railway.app",
       authToken: items.authToken || "",
       tripApiContext: items.tripApiContext || null,
     });

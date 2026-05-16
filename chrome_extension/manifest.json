@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Trip Range Export",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Chon tuyen va khoang ngay de xuat toan bo chuyen xe dang JSON tu API local.",
   "permissions": ["storage", "webRequest"],
   "host_permissions": [
