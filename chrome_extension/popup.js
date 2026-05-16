@@ -1,4 +1,5 @@
 const DEFAULT_BACKEND_URL = "https://employeesactivities-production.up.railway.app";
+const DEFAULT_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyL6ciqQOtp1cbcbLVnYd_WMvZg4pwUXQzUQg-1mtO9ny91iIMA4mJA9nGO02XCI5BSzA/exec";
 const DEFAULT_OUTPUT_TEXT = "Chua co du lieu.";
 const ROUTE_ALL_VALUE = "__all__";
 
@@ -369,7 +370,7 @@ function refreshTokenFromStorage() {
       authTokenInput.value = items.authTokenManual || items.authToken || "";
       rangeFromDateInput.value = toDateInputValue(items.rangeFromDate) || getTodayValue();
       rangeToDateInput.value = toDateInputValue(items.rangeToDate) || getTodayValue();
-      sheetsWebAppUrlInput.value = items.sheetsWebAppUrl || "";
+      sheetsWebAppUrlInput.value = items.sheetsWebAppUrl || DEFAULT_SHEETS_WEB_APP_URL;
         ? `Token da bat luc ${items.authTokenUpdatedAt || "khong ro"}`
         : "Chua co Authorization";
       const rawUpdatedAt = items.tripApiContext?.updatedAt || "chua bat request get_trips";
