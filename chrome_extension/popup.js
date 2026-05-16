@@ -1,4 +1,4 @@
-const DEFAULT_BACKEND_URL = "http://127.0.0.1:8000";
+const DEFAULT_BACKEND_URL = "https://employeesactivities-production.up.railway.app";
 const DEFAULT_OUTPUT_TEXT = "Chua co du lieu.";
 const ROUTE_ALL_VALUE = "__all__";
 
