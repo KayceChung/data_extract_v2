@@ -243,6 +243,7 @@ def _extract_trip_row_fields(row: Any) -> Optional[Dict[str, Any]]:
             "vehicle_info": row[11] if len(row) > 11 else None,
             "from_area": row[12] if len(row) > 12 else None,
             "to_area": row[13] if len(row) > 13 else None,
+            "note": str(row[14]).strip() if len(row) > 14 and row[14] is not None else None,
         }
 
     if isinstance(row, dict):
@@ -254,6 +255,7 @@ def _extract_trip_row_fields(row: Any) -> Optional[Dict[str, Any]]:
         vehicle_info = row.get("VehicleInfo") or row.get("vehicle_info")
         from_area = row.get("FromArea") or row.get("from_area")
         to_area = row.get("ToArea") or row.get("to_area")
+        note = row.get("Note") or row.get("note") or row.get("ExtraNote")
 
         return {
             "trip_id": str(trip_id).strip() if trip_id is not None else "",
@@ -264,6 +266,7 @@ def _extract_trip_row_fields(row: Any) -> Optional[Dict[str, Any]]:
             "vehicle_info": vehicle_info,
             "from_area": from_area,
             "to_area": to_area,
+            "note": str(note).strip() if note is not None else None,
         }
 
     return None
@@ -1025,6 +1028,8 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
             if not tuyen:
                 tuyen = " - ".join([part for part in [tu, den] if part])
 
+            note_value = normalized.get("note")
+
             items.append(
                 {
                     "ngay": ngay_ddmmyyyy,
@@ -1039,6 +1044,7 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
                     "tai_xe_1": driver_1,
                     "tai_xe_2": driver_2,
                     "bks": bks,
+                    "note": note_value,
                 }
             )
             day_debug["matched_rows"] += 1

@@ -30,7 +30,37 @@ var HEADERS = [
   "Tai xe 2",
   "BKS",
   "Cap nhat luc",
+  "Ghi chu",
+  "Loai luot",
 ];
+
+function classifyTripType(note, tai_xe_1, tai_xe_2) {
+  var noteStr = String(note || "").trim().toUpperCase();
+
+  // Neu ghi chu co "3L-2X" thi la 3 Lai 2 Xe
+  if (noteStr.includes("3L-2X")) {
+    return "3 Lái 2 Xe";
+  }
+
+  // Neu co ca 2 tai xe thi 2 Lai
+  var hasDriver1 = Boolean(String(tai_xe_1 || "").trim());
+  var hasDriver2 = Boolean(String(tai_xe_2 || "").trim());
+  if (hasDriver1 && hasDriver2) {
+    return "2 Lái";
+  }
+
+  // Neu chi 1 tai xe thi 1 Lai
+  if (hasDriver1 || hasDriver2) {
+    return "1 Lái";
+  }
+
+  // Neu khong co tai xe thi trong
+  return "";
+}
+
+function normalizeTripId(value) {
+  return String(value == null ? "" : value).trim();
+}
 
 function doPost(e) {
   try {
@@ -51,13 +81,15 @@ function doPost(e) {
       sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
     }
 
-    // Lay danh sach trip_id da co de tranh trung lap
+    // Lay danh sach trip_id da co de tranh trung lap toan cuc (khong phu thuoc ngay)
     var existingData = sheet.getDataRange().getValues();
-    var existingTripKeys = new Set();
+    var existingTripIds = new Set();
     for (var i = 1; i < existingData.length; i++) {
-      var tripId = String(existingData[i][1]);
-      var ngay = String(existingData[i][0]);
-      existingTripKeys.add(ngay + "_" + tripId);
+      var existingTripId = normalizeTripId(existingData[i][1]);
+      if (!existingTripId) {
+        continue;
+      }
+      existingTripIds.add(existingTripId);
     }
 
     var now = new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
@@ -65,16 +97,21 @@ function doPost(e) {
 
     for (var j = 0; j < items.length; j++) {
       var item = items[j];
-      var key = String(item.ngay || "") + "_" + String(item.trip_id || "");
+      var tripId = normalizeTripId(item.trip_id);
+
+      // Bo qua ban ghi khong co trip_id
+      if (!tripId) {
+        continue;
+      }
 
       // Bo qua neu da ton tai (upsert = skip duplicate)
-      if (existingTripKeys.has(key)) {
+      if (existingTripIds.has(tripId)) {
         continue;
       }
 
       newRows.push([
         item.ngay || "",
-        item.trip_id || "",
+        tripId,
         item.tuyen || "",
         item.tu || "",
         item.den || "",
@@ -83,7 +120,12 @@ function doPost(e) {
         item.tai_xe_2 || "",
         item.bks || "",
         now,
+        item.note || "",
+        classifyTripType(item.note, item.tai_xe_1, item.tai_xe_2),
       ]);
+
+      // Chong trung lap ngay trong cung payload POST
+      existingTripIds.add(tripId);
     }
 
     if (newRows.length > 0) {
