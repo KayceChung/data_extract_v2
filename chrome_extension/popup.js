@@ -111,10 +111,40 @@ function saveState() {
 
 function getCapturedTripContexts() {
   return new Promise((resolve) => {
-    chrome.storage.local.get(["tripApiContexts"], (items) => {
-      resolve(Array.isArray(items.tripApiContexts) ? items.tripApiContexts : []);
+    chrome.storage.local.get(["tripApiContexts", "tripApiContext"], (items) => {
+      const list = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
+      const legacy = items.tripApiContext ? [items.tripApiContext] : [];
+      resolve([...list, ...legacy]);
     });
   });
+}
+
+function normalizeTripContext(raw) {
+  if (!raw) {
+    return null;
+  }
+
+  if (typeof raw === "string") {
+    const url = raw.trim();
+    return url ? { url, headers: {} } : null;
+  }
+
+  if (typeof raw !== "object") {
+    return null;
+  }
+
+  const candidateUrl = raw.url || raw.context_url || raw.contextUrl || "";
+  const url = String(candidateUrl || "").trim();
+  if (!url) {
+    return null;
+  }
+
+  const headers = raw.headers && typeof raw.headers === "object" ? raw.headers : {};
+  return {
+    ...raw,
+    url,
+    headers,
+  };
 }
 
 function getSelectedContextIndexes(totalCount) {
@@ -438,7 +468,7 @@ function refreshTokenFromStorage() {
 
 async function loadRoutesFromBackend() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  const tripApiContexts = await getCapturedTripContexts();
+  const tripApiContexts = (await getCapturedTripContexts()).map(normalizeTripContext).filter(Boolean);
   // Lấy context được chọn (hoặc context đầu tiên)
   const selectedIdxs = getSelectedContextIndexes(tripApiContexts.length);
   const context = tripApiContexts[selectedIdxs[0]] || null;
@@ -519,10 +549,11 @@ async function loadRoutesFromBackend() {
 async function runTripRangeSummary() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
   const sheetsUrl = sheetsWebAppUrlInput.value.trim();
-  const tripApiContexts = await getCapturedTripContexts();
+  const tripApiContexts = (await getCapturedTripContexts()).map(normalizeTripContext).filter(Boolean);
   const selectedIdxs = getSelectedContextIndexes(tripApiContexts.length);
   const selectedContexts = selectedIdxs.map(idx => tripApiContexts[idx]).filter(Boolean);
-  const contextToken = selectedContexts[0]?.headers?.Authorization || selectedContexts[0]?.headers?.authorization || "";
+  const primaryContext = selectedContexts[0] || null;
+  const contextToken = primaryContext?.headers?.Authorization || primaryContext?.headers?.authorization || "";
   const authToken = authTokenInput.value.trim() || contextToken;
   const fromDate = rangeFromDateInput.value.trim();
   const toDate = rangeToDateInput.value.trim();
@@ -592,9 +623,9 @@ async function runTripRangeSummary() {
           limit: TRIP_RANGE_PAGE_SIZE,
           auth_token: authToken || null,
           // Backward compatibility: backend cu chi doc context_url + headers (singular)
-          context_url: selectedContexts[0]?.url || null,
+          context_url: primaryContext?.url || null,
           headers: {
-            ...(selectedContexts[0]?.headers || {}),
+            ...(primaryContext?.headers || {}),
             ...(authToken ? { Authorization: authToken } : {}),
           },
           // Backend moi se doc danh sach context cho nhieu chieu
@@ -618,6 +649,8 @@ async function runTripRangeSummary() {
             route_label: selectedRoute.route_label,
             from_date: fromDate,
             to_date: toDate,
+            debug: data.debug || null,
+            context_url_sent: primaryContext?.url || null,
           });
           chrome.storage.local.set({ lastTripRangeSummary: data });
         }
