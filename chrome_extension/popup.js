@@ -2,10 +2,6 @@ const DEFAULT_BACKEND_URL = "https://employeesactivities-production.up.railway.a
 const DEFAULT_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyL6ciqQOtp1cbcbLVnYd_WMvZg4pwUXQzUQg-1mtO9ny91iIMA4mJA9nGO02XCI5BSzA/exec";
 const DEFAULT_OUTPUT_TEXT = "Chua co du lieu.";
 const ROUTE_ALL_VALUE = "__all__";
-const TRIP_RANGE_PAGE_SIZE = 500;
-const SHEETS_PUSH_CHUNK_SIZE = 120;
-const SHEETS_PUSH_TIMEOUT_MS = 180000;
-
 
 const backendUrlInput = document.getElementById("backendUrl");
 const apiKeyInput = document.getElementById("apiKey");
@@ -21,34 +17,9 @@ const refreshTokenButton = document.getElementById("refreshToken");
 const copyJsonButton = document.getElementById("copyJson");
 const pushToSheetButton = document.getElementById("pushToSheet");
 const sheetsWebAppUrlInput = document.getElementById("sheetsWebAppUrl");
-const batchProgress = document.getElementById("batchProgress");
-const progressTitle = document.getElementById("progressTitle");
-const progressStats = document.getElementById("progressStats");
-const tripApiContextsSelect = document.getElementById("tripApiContextsSelect");
 
 let lastJsonText = "";
 let routeCatalog = [];
-
-function setBatchProgressVisible(visible) {
-  if (!batchProgress) {
-    return;
-  }
-
-  if (visible) {
-    batchProgress.classList.remove("hidden");
-  } else {
-    batchProgress.classList.add("hidden");
-  }
-}
-
-function updateBatchProgress(title, stats) {
-  if (progressTitle) {
-    progressTitle.textContent = title;
-  }
-  if (progressStats) {
-    progressStats.textContent = stats;
-  }
-}
 
 function getTodayValue() {
   return new Date().toISOString().slice(0, 10);
@@ -109,55 +80,12 @@ function saveState() {
   });
 }
 
-function getCapturedTripContexts() {
+function getCapturedTripContext() {
   return new Promise((resolve) => {
-    chrome.storage.local.get(["tripApiContexts", "tripApiContext"], (items) => {
-      const list = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
-      const legacy = items.tripApiContext ? [items.tripApiContext] : [];
-      resolve([...list, ...legacy]);
+    chrome.storage.local.get(["tripApiContext"], (items) => {
+      resolve(items.tripApiContext || null);
     });
   });
-}
-
-function normalizeTripContext(raw) {
-  if (!raw) {
-    return null;
-  }
-
-  if (typeof raw === "string") {
-    const url = raw.trim();
-    return url ? { url, headers: {} } : null;
-  }
-
-  if (typeof raw !== "object") {
-    return null;
-  }
-
-  const candidateUrl = raw.url || raw.context_url || raw.contextUrl || "";
-  const url = String(candidateUrl || "").trim();
-  if (!url) {
-    return null;
-  }
-
-  const headers = raw.headers && typeof raw.headers === "object" ? raw.headers : {};
-  return {
-    ...raw,
-    url,
-    headers,
-  };
-}
-
-function getSelectedContextIndexes(totalCount) {
-  const selected = Array.from(tripApiContextsSelect?.selectedOptions || [])
-    .map((opt) => Number(opt.value))
-    .filter((idx) => Number.isInteger(idx) && idx >= 0 && idx < totalCount);
-
-  // Neu chua chon context nao, mac dinh lay tat ca de gom du 2 chieu.
-  if (selected.length === 0) {
-    return Array.from({ length: totalCount }, (_, idx) => idx);
-  }
-
-  return selected;
 }
 
 function parseAreaName(areaInfo) {
@@ -432,14 +360,16 @@ function refreshTokenFromStorage() {
       "routeSelectionValue",
       "rangeFromDate",
       "rangeToDate",
-      "tripApiContexts",
+      "tripApiContext",
       "lastRoutesRaw",
       "sheetsWebAppUrl",
     ],
     (items) => {
       backendUrlInput.value = items.backendUrl || DEFAULT_BACKEND_URL;
       apiKeyInput.value = items.apiKey || "";
-      const resolvedToken = items.authTokenManual || items.authToken || "";
+      const contextHeaders = items.tripApiContext?.headers || {};
+      const contextToken = contextHeaders.Authorization || contextHeaders.authorization || "";
+      const resolvedToken = items.authTokenManual || items.authToken || contextToken || "";
       authTokenInput.value = resolvedToken;
       rangeFromDateInput.value = toDateInputValue(items.rangeFromDate) || getTodayValue();
       rangeToDateInput.value = toDateInputValue(items.rangeToDate) || getTodayValue();
@@ -447,31 +377,15 @@ function refreshTokenFromStorage() {
       const tokenPart = resolvedToken
         ? `Token da bat luc ${items.authTokenUpdatedAt || "khong ro"}`
         : "Chua co Authorization";
-      // Hiển thị thông tin các context đã bắt được
-      let tripApiContexts = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
-      let contextInfo = tripApiContexts.map((ctx, idx) => `${idx + 1}: ${ctx.url.split("?")[0]} ... ${ctx.updatedAt}`).join(" | ");
-      tokenMeta.textContent = `${tokenPart}; get_trips: ${contextInfo || "chua bat request get_trips"}`;
-      // Render dropdown
-      if (tripApiContextsSelect) {
-        tripApiContextsSelect.innerHTML = "";
-        tripApiContexts.forEach((ctx, idx) => {
-          const opt = document.createElement("option");
-          opt.value = idx;
-          opt.textContent = `${idx + 1}: ${ctx.url.split("?")[0]} ... ${ctx.updatedAt}`;
-          opt.selected = true;
-          tripApiContextsSelect.appendChild(opt);
-        });
-      }
+      const rawUpdatedAt = items.tripApiContext?.updatedAt || "chua bat request get_trips";
+      tokenMeta.textContent = `${tokenPart}; get_trips RAW: ${rawUpdatedAt}`;
     }
   );
 }
 
 async function loadRoutesFromBackend() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  const tripApiContexts = (await getCapturedTripContexts()).map(normalizeTripContext).filter(Boolean);
-  // Lấy context được chọn (hoặc context đầu tiên)
-  const selectedIdxs = getSelectedContextIndexes(tripApiContexts.length);
-  const context = tripApiContexts[selectedIdxs[0]] || null;
+  const context = await getCapturedTripContext();
   const contextToken = context?.headers?.Authorization || context?.headers?.authorization || "";
   const authToken = authTokenInput.value.trim() || contextToken;
 
@@ -548,12 +462,8 @@ async function loadRoutesFromBackend() {
 
 async function runTripRangeSummary() {
   const backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  const sheetsUrl = sheetsWebAppUrlInput.value.trim();
-  const tripApiContexts = (await getCapturedTripContexts()).map(normalizeTripContext).filter(Boolean);
-  const selectedIdxs = getSelectedContextIndexes(tripApiContexts.length);
-  const selectedContexts = selectedIdxs.map(idx => tripApiContexts[idx]).filter(Boolean);
-  const primaryContext = selectedContexts[0] || null;
-  const contextToken = primaryContext?.headers?.Authorization || primaryContext?.headers?.authorization || "";
+  const context = await getCapturedTripContext();
+  const contextToken = context?.headers?.Authorization || context?.headers?.authorization || "";
   const authToken = authTokenInput.value.trim() || contextToken;
   const fromDate = rangeFromDateInput.value.trim();
   const toDate = rangeToDateInput.value.trim();
@@ -569,12 +479,7 @@ async function runTripRangeSummary() {
     return;
   }
 
-  if (!sheetsUrl) {
-    renderOutput({ error: "Chua co Google Sheets Web App URL. Vui long nhap URL Apps Script." });
-    return;
-  }
-
-  if (selectedContexts.length === 0) {
+  if (!context || !context.url || !context.headers) {
     renderOutput({
       error: "Chua bat duoc request get_trips tu trang nha xe.",
       hint: "Mo nhaxe.vexere.com, tai lai trang danh sach chuyen va bam Refresh truoc khi Lay JSON.",
@@ -583,177 +488,43 @@ async function runTripRangeSummary() {
   }
 
   runTripRangeSummaryButton.disabled = true;
-  pushToSheetButton.disabled = true;
-  runTripRangeSummaryButton.textContent = "Dang xu ly dot 1...";
-  setBatchProgressVisible(true);
-  updateBatchProgress("Dang khoi dong...", "Dot 0 | Lay 0 | Ghi 0 | Cap nhat 0 | Bo qua 0");
+  runTripRangeSummaryButton.textContent = "Dang lay JSON...";
 
   try {
-    let offset = 0;
-    let batchIndex = 0;
-    let totalItems = 0;
-    let totalRowsWritten = 0;
-    let totalRowsUpdated = 0;
-    let totalRowsSkipped = 0;
-
-    // Gửi lên backend mảng context_url
-    while (true) {
-      batchIndex += 1;
-      runTripRangeSummaryButton.textContent = `Dang xu ly dot ${batchIndex}...`;
-      updateBatchProgress(
-        `Dang lay dot ${batchIndex}`,
-        `Dot ${batchIndex} | Lay ${totalItems} | Ghi ${totalRowsWritten} | Cap nhat ${totalRowsUpdated} | Bo qua ${totalRowsSkipped}`
-      );
-
-      const response = await fetch(`${backendUrl.replace(/\/$/,"")}/trip-summary-range`, {
-        method: "POST",
+    const response = await fetch(`${backendUrl.replace(/\/$/,"")}/trip-summary-range`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKeyInput.value.trim() ? { "X-API-Key": apiKeyInput.value.trim() } : {}),
+      },
+      body: JSON.stringify({
+        from_date: fromDate,
+        to_date: toDate,
+        route_from: selectedRoute.route_from,
+        route_to: selectedRoute.route_to,
+        route_from_id: selectedRoute.route_from_id,
+        route_to_id: selectedRoute.route_to_id,
+        route_id: selectedRoute.route_id,
+        auth_token: authToken || null,
+        context_url: context?.url || null,
         headers: {
-          "Content-Type": "application/json",
-          ...(apiKeyInput.value.trim() ? { "X-API-Key": apiKeyInput.value.trim() } : {}),
+          ...(context?.headers || {}),
+          ...(authToken ? { Authorization: authToken } : {}),
         },
-        body: JSON.stringify({
-          from_date: fromDate,
-          to_date: toDate,
-          route_from: selectedRoute.route_from,
-          route_to: selectedRoute.route_to,
-          route_from_id: selectedRoute.route_from_id,
-          route_to_id: selectedRoute.route_to_id,
-          route_id: selectedRoute.route_id,
-          offset,
-          limit: TRIP_RANGE_PAGE_SIZE,
-          auth_token: authToken || null,
-          // Backward compatibility: backend cu chi doc context_url + headers (singular)
-          context_url: primaryContext?.url || null,
-          headers: {
-            ...(primaryContext?.headers || {}),
-            ...(authToken ? { Authorization: authToken } : {}),
-          },
-          // Backend moi se doc danh sach context cho nhieu chieu
-          context_urls: selectedContexts.map(ctx => ctx.url),
-          headers_list: selectedContexts.map(ctx => ctx.headers),
-        }),
-      });
+      }),
+    });
 
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.detail || `HTTP ${response.status}`);
-      }
-
-      const items = Array.isArray(data.items) ? data.items : [];
-      if (items.length === 0) {
-        if (totalItems === 0) {
-          updateBatchProgress("Da hoan tat", "Khong co du lieu phu hop voi bo loc hien tai.");
-          renderOutput({
-            status: "ok",
-            message: "Khong co du lieu phu hop de day len Sheet.",
-            route_label: selectedRoute.route_label,
-            from_date: fromDate,
-            to_date: toDate,
-            debug: data.debug || null,
-            context_url_sent: primaryContext?.url || null,
-          });
-          chrome.storage.local.set({ lastTripRangeSummary: data });
-        }
-        break;
-      }
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => {
-        controller.abort();
-      }, SHEETS_PUSH_TIMEOUT_MS);
-
-      let sheetResponse;
-      try {
-        updateBatchProgress(
-          `Dang day dot ${batchIndex}`,
-          `Dot ${batchIndex} | Lay ${totalItems + items.length} | Ghi ${totalRowsWritten} | Cap nhat ${totalRowsUpdated} | Bo qua ${totalRowsSkipped}`
-        );
-        sheetResponse = await fetch(sheetsUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            from_date: data.from_date,
-            to_date: data.to_date,
-            items,
-            chunk_index: batchIndex,
-            chunk_size: items.length,
-          }),
-          signal: controller.signal,
-        });
-      } finally {
-        clearTimeout(timeoutId);
-      }
-
-      const sheetText = await sheetResponse.text();
-      let sheetResult;
-      try {
-        sheetResult = JSON.parse(sheetText);
-      } catch (_e) {
-        sheetResult = { message: sheetText };
-      }
-
-      if (!sheetResponse.ok || sheetResult.status === "error") {
-        throw new Error(`Dot ${batchIndex}: ${sheetResult.message || `HTTP ${sheetResponse.status}`}`);
-      }
-
-      totalItems += items.length;
-      totalRowsWritten += Number(sheetResult.rows_written || 0);
-      totalRowsUpdated += Number(sheetResult.rows_updated || 0);
-      totalRowsSkipped += Number(sheetResult.rows_skipped || 0);
-
-      updateBatchProgress(
-        data.has_more ? `Da xong dot ${batchIndex}, tiep tuc...` : "Da hoan tat",
-        `Dot ${batchIndex} | Lay ${totalItems} | Ghi ${totalRowsWritten} | Cap nhat ${totalRowsUpdated} | Bo qua ${totalRowsSkipped}`
-      );
-
-      renderOutput({
-        status: "processing",
-        message: `Da xu ly dot ${batchIndex}`,
-        batch_items: items.length,
-        extracted_total: totalItems,
-        rows_written_total: totalRowsWritten,
-        rows_updated_total: totalRowsUpdated,
-        rows_skipped_total: totalRowsSkipped,
-        has_more: Boolean(data.has_more),
-      });
-
-      chrome.storage.local.set({
-        lastTripRangeSummary: {
-          ...data,
-          processed_batch: batchIndex,
-          extracted_total: totalItems,
-          rows_written_total: totalRowsWritten,
-          rows_updated_total: totalRowsUpdated,
-          rows_skipped_total: totalRowsSkipped,
-        },
-      });
-
-      offset = Number.isFinite(Number(data.next_offset))
-        ? Number(data.next_offset)
-        : offset + items.length;
-
-      if (!data.has_more) {
-        renderOutput({
-          success: true,
-          message: `Da lay JSON theo dot ${TRIP_RANGE_PAGE_SIZE} va day len Sheet xong.`,
-          route_label: selectedRoute.route_label,
-          from_date: data.from_date || fromDate,
-          to_date: data.to_date || toDate,
-          batches: batchIndex,
-          extracted_total: totalItems,
-          rows_written: totalRowsWritten,
-          rows_updated: totalRowsUpdated,
-          rows_skipped: totalRowsSkipped,
-        });
-        break;
-      }
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail || `HTTP ${response.status}`);
     }
+
+    renderOutput(data);
+    chrome.storage.local.set({ lastTripRangeSummary: data });
   } catch (error) {
-    updateBatchProgress("Co loi", `Xu ly bi dung: ${error.message || String(error)}`);
     renderOutput({ error: error.message || String(error) });
   } finally {
     runTripRangeSummaryButton.disabled = false;
-    pushToSheetButton.disabled = false;
     runTripRangeSummaryButton.textContent = "Lay toan bo chuyen xe theo JSON";
   }
 }
@@ -778,72 +549,33 @@ async function pushToSheet() {
     return;
   }
 
-  const items = data.items;
-  const chunks = [];
-  for (let index = 0; index < items.length; index += SHEETS_PUSH_CHUNK_SIZE) {
-    chunks.push(items.slice(index, index + SHEETS_PUSH_CHUNK_SIZE));
-  }
-
   pushToSheetButton.disabled = true;
-  pushToSheetButton.textContent = `Dang day 1/${chunks.length}...`;
+  pushToSheetButton.textContent = "Dang day len Sheet...";
 
   try {
-    let totalRowsWritten = 0;
-    let totalRowsUpdated = 0;
-    let totalRowsSkipped = 0;
+    const response = await fetch(sheetsUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        from_date: data.from_date,
+        to_date: data.to_date,
+        items: data.items,
+      }),
+    });
 
-    for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex++) {
-      const chunk = chunks[chunkIndex];
-      pushToSheetButton.textContent = `Dang day ${chunkIndex + 1}/${chunks.length}...`;
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => {
-        controller.abort();
-      }, SHEETS_PUSH_TIMEOUT_MS);
-
-      let response;
-      try {
-        response = await fetch(sheetsUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            from_date: data.from_date,
-            to_date: data.to_date,
-            items: chunk,
-            chunk_index: chunkIndex + 1,
-            chunk_total: chunks.length,
-          }),
-          signal: controller.signal,
-        });
-      } finally {
-        clearTimeout(timeoutId);
-      }
-
-      const text = await response.text();
-      let result;
-      try {
-        result = JSON.parse(text);
-      } catch (_e) {
-        result = { message: text };
-      }
-
-      if (!response.ok || result.status === "error") {
-        throw new Error(`Chunk ${chunkIndex + 1}/${chunks.length}: ${result.message || `HTTP ${response.status}`}`);
-      }
-
-      totalRowsWritten += Number(result.rows_written || 0);
-      totalRowsUpdated += Number(result.rows_updated || 0);
-      totalRowsSkipped += Number(result.rows_skipped || 0);
+    const text = await response.text();
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch (_e) {
+      result = { message: text };
     }
 
-    renderOutput({
-      success: true,
-      message: `Da day du lieu len Google Sheet thanh cong (${chunks.length} dot).`,
-      rows_written: totalRowsWritten,
-      rows_updated: totalRowsUpdated,
-      rows_skipped: totalRowsSkipped,
-      items_total: items.length,
-    });
+    if (!response.ok || result.status === "error") {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+
+    renderOutput({ success: true, message: result.message || "Da day du lieu len Google Sheet thanh cong.", rows_written: result.rows_written });
   } catch (error) {
     renderOutput({ error: `Khong the day len Sheet: ${error.message || String(error)}` });
   } finally {

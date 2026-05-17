@@ -94,7 +94,7 @@ class TripSummaryRawRequest(BaseModel):
 
 
 class TripSummaryRangeRequest(BaseModel):
-    """Payload lay tom tat chuyen theo khoang ngay, hỗ trợ nhiều context get_trips."""
+    """Payload lay tom tat chuyen theo khoang ngay."""
 
     from_date: str = Field(..., description="Ngay bat dau, ho tro dd/mm/yyyy hoac yyyy-mm-dd")
     to_date: str = Field(..., description="Ngay ket thuc, ho tro dd/mm/yyyy hoac yyyy-mm-dd")
@@ -103,13 +103,9 @@ class TripSummaryRangeRequest(BaseModel):
     route_from_id: Optional[int] = Field(default=None, description="ID diem di")
     route_to_id: Optional[int] = Field(default=None, description="ID diem den")
     route_id: Optional[int] = Field(default=None, description="ID route tu company routes")
-    offset: int = Field(default=0, ge=0, description="Vi tri bat dau lay ket qua sau khi loc")
-    limit: int = Field(default=500, ge=1, le=2000, description="So luong dong toi da moi lan lay")
     auth_token: Optional[str] = Field(default=None, description="Authorization token")
     context_url: Optional[str] = Field(default=None, description="URL get_trips da bat tu page de lay trip_id[]")
     headers: Dict[str, str] = Field(default_factory=dict, description="Headers bat duoc tu page")
-    context_urls: Optional[list[str]] = Field(default=None, description="Danh sach URL get_trips cho nhieu chieu")
-    headers_list: Optional[list[dict]] = Field(default=None, description="Danh sach headers tuong ung voi context_urls")
 
 
 class RoutesRawRequest(BaseModel):
@@ -525,9 +521,9 @@ def _fare_info_has_segment(fare_info: Any, from_id_filter: Optional[int], to_id_
 
 
 def _extract_trip_rows(payload_json: Any) -> list[Any]:
-    """Trích xuất danh sách row từ response get_trips.
+    """Trich xuat danh sach row tu response get_trips.
 
-    Hỗ trợ 2 dạng:
+    Ho tro 2 dang:
       - {"data": {"data": [...]}}   (nested)
       - {"data": [...]}             (flat list)
     """
@@ -542,72 +538,137 @@ def _extract_trip_rows(payload_json: Any) -> list[Any]:
         inner = data_value.get("data")
         if isinstance(inner, list):
             return inner
-    return []  # Trả về danh sách rỗng nếu không có dữ liệu hợp lệ
+    return []
 
 
 def _fetch_get_trips_rows_by_date(
     context_url: Optional[str],
     ngay_ddmmyyyy: str,
     headers: Dict[str, str],
-    diagnostics: Optional[dict] = None,
+    diagnostics: Optional[Dict[str, Any]] = None,
 ) -> list[Any]:
-    """Fetch get_trips rows theo ngay, co the dung context_url de ke thua query can thiet."""
-    normalized_context = _normalize_context_url(context_url)
-    query_context = _extract_get_trips_query_context(normalized_context)
 
     try:
-        date_obj = _parse_date_input(ngay_ddmmyyyy)
-    except ValueError:
-        date_obj = datetime.now()
+        target_date = _parse_date_input(ngay_ddmmyyyy)
+    except ValueError as exc:
+        LOGGER.error(f"[get_trips_rows_by_date] Invalid date input: {ngay_ddmmyyyy} | Error: {exc}")
+        return []
 
-    params: Dict[str, Any] = {
-        "comp_id": str(query_context.get("comp_id") or Config.COMP_ID),
-        "fields": str(query_context.get("fields") or GET_TRIPS_FIELDS),
-        "date": date_obj.strftime("%d-%m-%Y"),
-        "is_show_on_bks": str(query_context.get("is_show_on_bks") or "1"),
-    }
-    if query_context.get("type") not in (None, "", "None"):
-        params["type"] = str(query_context.get("type"))
-    if query_context.get("mid") not in (None, "", "None"):
-        params["mid"] = str(query_context.get("mid"))
-    trip_ids = query_context.get("trip_ids") or []
-    if isinstance(trip_ids, list) and trip_ids:
-        params["trip_id[]"] = [str(trip_id).strip() for trip_id in trip_ids if str(trip_id).strip()]
+    normalized_context_url = _normalize_context_url(context_url)
 
-    url = "https://nhaxe.vexere.com/api/v1/trip/get_trips"
+    if normalized_context_url:
+        LOGGER.info(f"[get_trips_rows_by_date] context_url: {normalized_context_url}")
+        parsed = urlparse(normalized_context_url)
+        if parsed.scheme and parsed.netloc:
+            query_pairs = parse_qs(parsed.query, keep_blank_values=True)
+            context_date_str = (query_pairs.get("date") or [""])[0]
+            try:
+                context_date = datetime.strptime(context_date_str, "%d-%m-%Y")
+            except ValueError:
+                context_date = None
+
+            same_date = context_date is not None and context_date.date() == target_date.date()
+
+            if same_date:
+                # Dung nguyen xi URL da bat - X-Signature van con hieu luc
+                request_url = normalized_context_url
+                request_headers = headers
+                LOGGER.info(f"[get_trips_rows_by_date] Same date – using context_url verbatim")
+            else:
+                # Ngay khac: doi date, xoa trip_id[] (cu the theo trang), xoa X-Signature (se sai)
+                query_pairs["date"] = [target_date.strftime("%d-%m-%Y")]
+                query_pairs.pop("trip_id[]", None)
+                query_pairs.pop("trip_id", None)
+                # Xoa fields co REMOVED
+                fields_values = query_pairs.get("fields") or []
+                if fields_values:
+                    cleaned_fields = ",".join(
+                        f.strip()
+                        for f in str(fields_values[0]).split(",")
+                        if f.strip() and "REMOVED" not in f.upper()
+                    )
+                    if cleaned_fields:
+                        query_pairs["fields"] = [cleaned_fields]
+                request_url = urlunparse(
+                    (
+                        parsed.scheme,
+                        parsed.netloc,
+                        parsed.path,
+                        parsed.params,
+                        urlencode(query_pairs, doseq=True),
+                        parsed.fragment,
+                    )
+                )
+                request_headers = {k: v for k, v in headers.items() if k.lower() != "x-signature"}
+                LOGGER.info(f"[get_trips_rows_by_date] Different date – rebuilt URL, removed X-Signature")
+
+            try:
+                LOGGER.info(f"[get_trips_rows_by_date] Requesting: {request_url}")
+                response = requests.get(request_url, headers=request_headers, timeout=30)
+                if diagnostics is not None:
+                    diagnostics["request_url"] = request_url
+                    diagnostics["status_code"] = response.status_code
+                response.raise_for_status()
+                payload_json = response.json()
+                rows = _extract_trip_rows(payload_json)
+                if isinstance(rows, list) and rows:
+                    if diagnostics is not None:
+                        diagnostics["rows"] = len(rows)
+                    return rows
+                if diagnostics is not None:
+                    diagnostics["rows"] = 0
+                    diagnostics["error"] = "empty_rows"
+            except requests.RequestException as exc:
+                LOGGER.error(f"[get_trips_rows_by_date] RequestException: {exc}")
+                if diagnostics is not None:
+                    diagnostics["error"] = str(exc)
+                    response = getattr(exc, "response", None)
+                    if response is not None:
+                        diagnostics["status_code"] = response.status_code
+                        diagnostics["response_snippet"] = response.text[:300]
+            except ValueError as exc:
+                LOGGER.error(f"[get_trips_rows_by_date] ValueError (JSON?): {exc}")
+                if diagnostics is not None:
+                    diagnostics["error"] = f"json_error: {exc}"
+
+    default_url = (
+        "https://nhaxe.vexere.com/api/v1/trip/get_trips"
+        f"?comp_id={Config.COMP_ID}"
+        f"&fields={urlencode({'fields': GET_TRIPS_FIELDS})[7:]}"
+        f"&date={target_date.strftime('%d-%m-%Y')}"
+        "&is_show_on_bks=1"
+    )
+
 
     try:
-        response = requests.get(url, headers=headers, params=params, timeout=30)
+        LOGGER.info(f"[get_trips_rows_by_date] Fallback default_url: {default_url} | headers: {headers}")
+        response = requests.get(default_url, headers=headers, timeout=30)
+        if diagnostics is not None:
+            diagnostics["request_url"] = default_url
+            diagnostics["status_code"] = response.status_code
         response.raise_for_status()
         payload_json = response.json()
-        rows = _extract_trip_rows(payload_json)
-        if diagnostics is not None:
-            diagnostics["request_url"] = response.url
-            diagnostics["rows"] = len(rows) if isinstance(rows, list) else 0
-        return rows
     except requests.RequestException as exc:
+        LOGGER.error(f"[get_trips_rows_by_date] Fallback RequestException: {exc}")
         if diagnostics is not None:
             diagnostics["error"] = str(exc)
+            response = getattr(exc, "response", None)
+            if response is not None:
+                diagnostics["status_code"] = response.status_code
+                diagnostics["response_snippet"] = response.text[:300]
         return []
     except ValueError as exc:
+        LOGGER.error(f"[get_trips_rows_by_date] Fallback ValueError (JSON?): {exc}")
         if diagnostics is not None:
             diagnostics["error"] = f"json_error: {exc}"
         return []
 
-
-def get_trips_rows_by_date(target_date: datetime, diagnostics: Optional[dict] = None) -> list[Any]:
-    """Legacy helper: lay danh sach chuyen theo ngay."""
-    safe_headers: Dict[str, str] = {
-        "Accept": "*/*",
-        "Referer": "https://nhaxe.vexere.com/",
-        "X-Requested-With": "XMLHttpRequest",
-    }
-    return _fetch_get_trips_rows_by_date(
-        context_url=None,
-        ngay_ddmmyyyy=target_date.strftime("%d/%m/%Y"),
-        headers=safe_headers,
-        diagnostics=diagnostics,
-    )
+    rows = _extract_trip_rows(payload_json)
+    if diagnostics is not None:
+        diagnostics["rows"] = len(rows) if isinstance(rows, list) else 0
+        if not rows:
+            diagnostics["error"] = diagnostics.get("error") or "empty_rows"
+    return rows if isinstance(rows, list) else []
 
 
 def _collect_trip_ids_for_route(
@@ -671,25 +732,20 @@ def _collect_trip_ids_for_route(
 
         segment_match = _fare_info_has_segment(fare_info, route_from_id, route_to_id)
 
-        if not (
-            _route_matches_filters(
-                route_from_text=tu,
-                route_to_text=den,
-                route_name_text=route_name,
-                route_from_id_value=route_from_id_value,
-                route_to_id_value=route_to_id_value,
-                route_id_value=route_id_value,
-                from_filter=from_filter,
-                to_filter=to_filter,
-                from_id_filter=route_from_id,
-                to_id_filter=route_to_id,
-                route_id_filter=route_id,
-            )
-            or segment_match
-        ):
-            continue
-
-        matched_trip_ids.add(trip_id)
+        if _route_matches_filters(
+            route_from_text=tu,
+            route_to_text=den,
+            route_name_text=route_name,
+            route_from_id_value=route_from_id_value,
+            route_to_id_value=route_to_id_value,
+            route_id_value=route_id_value,
+            from_filter=from_filter,
+            to_filter=to_filter,
+            from_id_filter=route_from_id,
+            to_id_filter=route_to_id,
+            route_id_filter=route_id,
+        ) or segment_match:
+            matched_trip_ids.add(trip_id)
 
     return matched_trip_ids
 
@@ -840,183 +896,173 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
         from_dt = _parse_date_input(payload.from_date)
         to_dt = _parse_date_input(payload.to_date)
     except ValueError as exc:
+        LOGGER.error(f"[trip_summary_range] Invalid date input: from_date={payload.from_date}, to_date={payload.to_date} | Error: {exc}")
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     if from_dt > to_dt:
+        LOGGER.error(f"[trip_summary_range] from_date > to_date: from_date={payload.from_date}, to_date={payload.to_date}")
         raise HTTPException(status_code=400, detail="from_date phai <= to_date")
 
-    context_urls = [u for u in (payload.context_urls or []) if str(u or "").strip()]
-    headers_list = list(payload.headers_list or [])
-    if not context_urls and payload.context_url:
-        context_urls = [payload.context_url]
-    if not context_urls:
-        context_urls = [None]
+    safe_headers = _sanitize_forward_headers(payload.headers)
+    safe_headers.setdefault("Accept", "*/*")
+    safe_headers.setdefault("Referer", "https://nhaxe.vexere.com/")
+    safe_headers.setdefault("X-Requested-With", "XMLHttpRequest")
 
-    while len(headers_list) < len(context_urls):
-        headers_list.append(payload.headers or {})
+    token = (
+        (payload.auth_token or "").strip()
+        or safe_headers.get("Authorization")
+        or safe_headers.get("authorization")
+    )
+    if token:
+        if not token.lower().startswith("bearer "):
+            token = f"Bearer {token}"
+        safe_headers["Authorization"] = token
 
-    start_index = max(int(payload.offset or 0), 0)
-    limit_value = max(int(payload.limit or 500), 1)
-    matched_count = 0
-    has_more = False
+    cookie_header = safe_headers.get("Cookie") or safe_headers.get("cookie") or ""
+    cookie_dict = _cookie_header_to_dict(cookie_header)
+    if cookie_dict and "Cookie" not in safe_headers and "cookie" not in safe_headers:
+        safe_headers["Cookie"] = cookie_header
+
+    # Log input parameters for debugging
+    LOGGER.info(
+        "[trip_summary_range] from_date=%s, to_date=%s, route_from=%s, route_to=%s, "
+        "route_from_id=%s, route_to_id=%s, route_id=%s, context_url=%s, headers=%s",
+        payload.from_date,
+        payload.to_date,
+        payload.route_from,
+        payload.route_to,
+        payload.route_from_id,
+        payload.route_to_id,
+        payload.route_id,
+        payload.context_url,
+        safe_headers,
+    )
+
     items: list[Dict[str, Any]] = []
     seen_keys: set[tuple[str, str]] = set()
+    day = from_dt
+    from_filter = _normalize_route_filter(getattr(payload, "route_from", None))
+    to_filter = _normalize_route_filter(getattr(payload, "route_to", None))
+    from_id_filter = getattr(payload, "route_from_id", None)
+    to_id_filter = getattr(payload, "route_to_id", None)
+    route_id_filter = getattr(payload, "route_id", None)
     debug_days: list[Dict[str, Any]] = []
 
-    from_filter = _normalize_route_filter(payload.route_from)
-    to_filter = _normalize_route_filter(payload.route_to)
-    from_id_filter = payload.route_from_id
-    to_id_filter = payload.route_to_id
-    route_id_filter = payload.route_id
-
-    day = from_dt
     while day <= to_dt:
         ngay_ddmmyyyy = day.strftime("%d/%m/%Y")
-
-        for idx, context_url in enumerate(context_urls):
-            raw_headers = headers_list[idx] if idx < len(headers_list) else (payload.headers or {})
-            safe_headers = _sanitize_forward_headers(raw_headers)
-            safe_headers.setdefault("Accept", "*/*")
-            safe_headers.setdefault("Referer", "https://nhaxe.vexere.com/")
-            safe_headers.setdefault("X-Requested-With", "XMLHttpRequest")
-
-            token = (
-                (payload.auth_token or "").strip()
-                or safe_headers.get("Authorization")
-                or safe_headers.get("authorization")
-            )
-            if token and not token.lower().startswith("bearer "):
-                token = f"Bearer {token}"
-            if token:
-                safe_headers["Authorization"] = token
-
-            day_debug: Dict[str, Any] = {
-                "date": ngay_ddmmyyyy,
-                "context_index": idx,
-                "context_url": _normalize_context_url(context_url),
-            }
-
-            rows = _fetch_get_trips_rows_by_date(
-                context_url=context_url,
-                ngay_ddmmyyyy=ngay_ddmmyyyy,
-                headers=safe_headers,
-                diagnostics=day_debug,
-            )
-            day_debug["fetched_rows"] = len(rows)
-            day_debug["matched_rows"] = 0
-
-            for row in rows:
-                normalized = _extract_trip_row_fields(row)
-                if not normalized:
-                    continue
-
-                trip_id = normalized.get("trip_id") or ""
-                if not trip_id:
-                    continue
-
-                dedup_key = (ngay_ddmmyyyy, trip_id)
-                if dedup_key in seen_keys:
-                    continue
-                seen_keys.add(dedup_key)
-
-                route_name = normalized.get("route_name")
-                fare_info = normalized.get("fare_info")
-                team_info = normalized.get("team_info")
-                vehicle_info = normalized.get("vehicle_info")
-                from_area = normalized.get("from_area")
-                to_area = normalized.get("to_area")
-                departure_time = normalized.get("departure_time")
-                note_value = normalized.get("note")
-
-                route_id_value = None
-                if isinstance(row, dict):
-                    for field_name in ("route_id", "routeId", "RouteId"):
-                        value = row.get(field_name)
-                        if value is None:
-                            continue
-                        try:
-                            route_id_value = int(str(value).strip())
-                            break
-                        except ValueError:
-                            continue
-
-                tu = _extract_area_name(from_area)
-                den = _extract_area_name(to_area)
-                route_from_id_value = _extract_area_id(from_area)
-                route_to_id_value = _extract_area_id(to_area)
-                driver_1, driver_2 = _extract_driver_names_from_team_info(team_info)
-                bks = _extract_license_plate(vehicle_info)
-
-                segment_match = _fare_info_has_segment(fare_info, from_id_filter, to_id_filter)
-
-                if not (
-                    _route_matches_filters(
-                        route_from_text=tu,
-                        route_to_text=den,
-                        route_name_text=route_name,
-                        route_from_id_value=route_from_id_value,
-                        route_to_id_value=route_to_id_value,
-                        route_id_value=route_id_value,
-                        from_filter=from_filter,
-                        to_filter=to_filter,
-                        from_id_filter=from_id_filter,
-                        to_id_filter=to_id_filter,
-                        route_id_filter=route_id_filter,
-                    )
-                    or segment_match
-                ):
-                    continue
-
-                tuyen = route_name or " - ".join([part for part in [tu, den] if part])
-
-                day_debug["matched_rows"] += 1
-                if matched_count < start_index:
-                    matched_count += 1
-                    continue
-
-                if len(items) >= limit_value:
-                    has_more = True
-                    break
-
-                items.append(
-                    {
-                        "ngay": ngay_ddmmyyyy,
-                        "trip_id": trip_id,
-                        "tuyen": tuyen or None,
-                        "tu": tu,
-                        "den": den,
-                        "tu_id": route_from_id_value,
-                        "den_id": route_to_id_value,
-                        "route_id": route_id_value,
-                        "gio_xuat_ben": departure_time,
-                        "tai_xe_1": driver_1,
-                        "tai_xe_2": driver_2,
-                        "bks": bks,
-                        "note": note_value,
-                    }
-                )
-                matched_count += 1
-
+        day_debug: Dict[str, Any] = {"date": ngay_ddmmyyyy}
+        rows = _fetch_get_trips_rows_by_date(
+            context_url=payload.context_url,
+            ngay_ddmmyyyy=ngay_ddmmyyyy,
+            headers=safe_headers,
+            diagnostics=day_debug,
+        )
+        day_debug["fetched_rows"] = len(rows)
+        day_debug["matched_rows"] = 0
+        if not rows:
             debug_days.append(day_debug)
-            if has_more:
-                break
+            day += timedelta(days=1)
+            continue
 
-        if has_more:
-            break
+        for row in rows:
+            normalized = _extract_trip_row_fields(row)
+            if not normalized:
+                continue
+
+            trip_id = normalized.get("trip_id") or ""
+            if not trip_id:
+                continue
+
+            key = (ngay_ddmmyyyy, trip_id)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+
+            route_name = normalized.get("route_name")
+            fare_info = normalized.get("fare_info")
+            team_info = normalized.get("team_info")
+            vehicle_info = normalized.get("vehicle_info")
+            from_area = normalized.get("from_area")
+            to_area = normalized.get("to_area")
+            departure_time = normalized.get("departure_time")
+            route_id_value = None
+            if isinstance(row, dict):
+                for key in ("route_id", "routeId", "RouteId"):
+                    value = row.get(key)
+                    if value is None:
+                        continue
+                    try:
+                        route_id_value = int(str(value).strip())
+                        break
+                    except ValueError:
+                        continue
+
+            tu = _extract_area_name(from_area)
+            den = _extract_area_name(to_area)
+            route_from_id_value = _extract_area_id(from_area)
+            route_to_id_value = _extract_area_id(to_area)
+            driver_1, driver_2 = _extract_driver_names_from_team_info(team_info)
+            bks = _extract_license_plate(vehicle_info)
+
+            segment_match = _fare_info_has_segment(fare_info, from_id_filter, to_id_filter)
+
+            if not (
+                _route_matches_filters(
+                route_from_text=tu,
+                route_to_text=den,
+                route_name_text=route_name,
+                route_from_id_value=route_from_id_value,
+                route_to_id_value=route_to_id_value,
+                route_id_value=route_id_value,
+                from_filter=from_filter,
+                to_filter=to_filter,
+                from_id_filter=from_id_filter,
+                to_id_filter=to_id_filter,
+                route_id_filter=route_id_filter,
+                )
+                or segment_match
+            ):
+                continue
+
+            tuyen = route_name or ""
+            if not tuyen:
+                tuyen = " - ".join([part for part in [tu, den] if part])
+
+            note_value = normalized.get("note")
+
+            items.append(
+                {
+                    "ngay": ngay_ddmmyyyy,
+                    "trip_id": trip_id,
+                    "tuyen": tuyen or None,
+                    "tu": tu,
+                    "den": den,
+                    "tu_id": route_from_id_value,
+                    "den_id": route_to_id_value,
+                    "route_id": route_id_value,
+                    "gio_xuat_ben": departure_time,
+                    "tai_xe_1": driver_1,
+                    "tai_xe_2": driver_2,
+                    "bks": bks,
+                    "note": note_value,
+                }
+            )
+            day_debug["matched_rows"] += 1
+
+        debug_days.append(day_debug)
 
         day += timedelta(days=1)
 
     return {
         "count": len(items),
-        "offset": start_index,
-        "limit": limit_value,
-        "next_offset": start_index + len(items),
-        "has_more": has_more,
         "from_date": from_dt.strftime("%d/%m/%Y"),
         "to_date": to_dt.strftime("%d/%m/%Y"),
         "items": items,
         "debug": {
-            "context_urls": [_normalize_context_url(url) for url in context_urls if url],
+            "context_url": _normalize_context_url(payload.context_url),
+            "has_authorization": bool(
+                safe_headers.get("Authorization") or safe_headers.get("authorization")
+            ),
             "days": debug_days,
         },
     }
