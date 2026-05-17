@@ -117,6 +117,29 @@ class RoutesRawRequest(BaseModel):
     headers: Dict[str, str] = Field(default_factory=dict, description="Header map bat tu request tren page")
 
 
+class CapturedTripItem(BaseModel):
+    """Mau trip da capture tu extension."""
+
+    ngay: Optional[str] = Field(default="", description="Ngay theo dang dd/mm/yyyy")
+    trip_id: str = Field(..., description="Trip ID")
+    tuyen: Optional[str] = Field(default="", description="Ten tuyen")
+    tu: Optional[str] = Field(default="", description="Diem di")
+    den: Optional[str] = Field(default="", description="Diem den")
+    gio_xuat_ben: Optional[str] = Field(default="", description="Gio xuat ben")
+    tai_xe_1: Optional[str] = Field(default="", description="Tai xe 1")
+    tai_xe_2: Optional[str] = Field(default="", description="Tai xe 2")
+    bks: Optional[str] = Field(default="", description="BKS")
+    note: Optional[str] = Field(default="", description="Ghi chu")
+
+
+class CapturedTripsRequest(BaseModel):
+    """Payload nhan du lieu trip capture tu extension."""
+
+    items: list[CapturedTripItem] = Field(default_factory=list, description="Danh sach trip capture")
+    capture_date: Optional[str] = Field(default=None, description="Ngay capture")
+    source: Optional[str] = Field(default="extension", description="Nguon du lieu")
+
+
 def _parse_date_input(value: str) -> datetime:
     text = (value or "").strip()
     for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
@@ -1195,6 +1218,110 @@ def routes_raw(payload: RoutesRawRequest, _: None = Depends(_check_api_key)) -> 
             "diagnostics": diagnostics,
         },
     )
+
+
+@app.post("/captured-trips")
+def process_captured_trips(payload: CapturedTripsRequest, _: None = Depends(_check_api_key)) -> Dict[str, Any]:
+    """Nhan va xu ly du lieu trip capture tu Chrome extension.
+    
+    Input: Items capture tu extension
+    Output: Formatted items san sang de push len Google Sheets
+    """
+    if not payload.items:
+        return {
+            "status": "ok",
+            "count": 0,
+            "items": [],
+            "message": "No items to process",
+        }
+
+    processed_items: list[Dict[str, Any]] = []
+    
+    for item in payload.items:
+        # Validate trip_id
+        trip_id = (item.trip_id or "").strip()
+        if not trip_id:
+            continue
+        
+        # Prepare row data
+        row_item = {
+            "id": trip_id,  # Google Sheets column 0
+            "ngay": (item.ngay or "").strip() or (payload.capture_date or ""),
+            "trip_id": trip_id,
+            "tuyen": (item.tuyen or "").strip(),
+            "tu": (item.tu or "").strip(),
+            "den": (item.den or "").strip(),
+            "gio_xuat_ben": (item.gio_xuat_ben or "").strip(),
+            "tai_xe": (item.tai_xe_1 or "").strip(),
+            "bks": (item.bks or "").strip(),
+            "cap_nhat_luc": datetime.now().isoformat(),
+            "ghi_chu": (item.note or "").strip(),
+            "loai_luot": "",  # Will be determined by sheet side
+            "tai_xe_2": (item.tai_xe_2 or "").strip(),
+        }
+        
+        # Add row for first driver
+        if row_item["tai_xe"]:
+            row_data = [
+                row_item["id"],
+                row_item["ngay"],
+                row_item["trip_id"],
+                row_item["tuyen"],
+                row_item["tu"],
+                row_item["den"],
+                row_item["gio_xuat_ben"],
+                row_item["tai_xe"],
+                row_item["bks"],
+                row_item["cap_nhat_luc"],
+                row_item["ghi_chu"],
+                row_item["loai_luot"],
+            ]
+            processed_items.append(row_data)
+        
+        # Add second row if second driver exists (same trip_id)
+        if row_item["tai_xe_2"]:
+            row_data = [
+                row_item["id"],
+                row_item["ngay"],
+                row_item["trip_id"],
+                row_item["tuyen"],
+                row_item["tu"],
+                row_item["den"],
+                row_item["gio_xuat_ben"],
+                row_item["tai_xe_2"],
+                row_item["bks"],
+                row_item["cap_nhat_luc"],
+                row_item["ghi_chu"],
+                row_item["loai_luot"],
+            ]
+            processed_items.append(row_data)
+        
+        # If no drivers but has trip, add one row
+        if not row_item["tai_xe"] and not row_item["tai_xe_2"]:
+            row_data = [
+                row_item["id"],
+                row_item["ngay"],
+                row_item["trip_id"],
+                row_item["tuyen"],
+                row_item["tu"],
+                row_item["den"],
+                row_item["gio_xuat_ben"],
+                "",
+                row_item["bks"],
+                row_item["cap_nhat_luc"],
+                row_item["ghi_chu"],
+                row_item["loai_luot"],
+            ]
+            processed_items.append(row_data)
+    
+    return {
+        "status": "ok",
+        "count": len(processed_items),
+        "items": processed_items,
+        "capture_date": payload.capture_date,
+        "source": payload.source,
+        "message": f"Processed {len(processed_items)} rows from {len(payload.items)} items",
+    }
 
 
 if __name__ == "__main__":
