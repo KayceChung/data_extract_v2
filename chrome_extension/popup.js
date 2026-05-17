@@ -343,7 +343,8 @@ function getSelectedRoutePayload() {
     route_to: route.toText || "all",
     route_from_id: route.fromId,
     route_to_id: route.toId,
-    route_id: route.routeId,
+    // route_id=0 tu API routes nghia la khong co route id huu dung de loc.
+    route_id: Number.isFinite(Number(route.routeId)) && Number(route.routeId) > 0 ? Number(route.routeId) : null,
     route_label: route.routeName || [route.fromText, route.toText].filter(Boolean).join(" - ") || "Tuyen da chon",
   };
 }

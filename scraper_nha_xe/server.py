@@ -946,6 +946,13 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
     from_id_filter = getattr(payload, "route_from_id", None)
     to_id_filter = getattr(payload, "route_to_id", None)
     route_id_filter = getattr(payload, "route_id", None)
+    if route_id_filter is not None:
+        try:
+            route_id_filter = int(route_id_filter)
+        except (TypeError, ValueError):
+            route_id_filter = None
+    if route_id_filter is not None and route_id_filter <= 0:
+        route_id_filter = None
     debug_days: list[Dict[str, Any]] = []
 
     while day <= to_dt:
