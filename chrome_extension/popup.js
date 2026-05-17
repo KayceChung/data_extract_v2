@@ -591,6 +591,13 @@ async function runTripRangeSummary() {
           offset,
           limit: TRIP_RANGE_PAGE_SIZE,
           auth_token: authToken || null,
+          // Backward compatibility: backend cu chi doc context_url + headers (singular)
+          context_url: selectedContexts[0]?.url || null,
+          headers: {
+            ...(selectedContexts[0]?.headers || {}),
+            ...(authToken ? { Authorization: authToken } : {}),
+          },
+          // Backend moi se doc danh sach context cho nhieu chieu
           context_urls: selectedContexts.map(ctx => ctx.url),
           headers_list: selectedContexts.map(ctx => ctx.headers),
         }),
