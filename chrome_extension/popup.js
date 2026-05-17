@@ -469,15 +469,9 @@ async function runTripRangeSummary() {
   const authToken = authTokenInput.value.trim() || contextToken;
   const fromDate = rangeFromDateInput.value.trim();
   const toDate = rangeToDateInput.value.trim();
-  const selectedRoute = getSelectedRoutePayload();
 
   if (!fromDate || !toDate) {
     renderOutput({ error: "Vui long chon tu ngay va den ngay." });
-    return;
-  }
-
-  if (!selectedRoute) {
-    renderOutput({ error: "Vui long chon tuyen xe sau khi tai danh sach tuyen." });
     return;
   }
 
@@ -486,6 +480,17 @@ async function runTripRangeSummary() {
       error: "Chua bat duoc request get_trips tu trang nha xe.",
       hint: "Mo nhaxe.vexere.com, tai lai trang danh sach chuyen va bam Refresh truoc khi Lay JSON.",
     });
+    return;
+  }
+
+  // Tu dong nap danh sach tuyen neu chua co de giam thao tac thu cong.
+  if (routeCatalog.length === 0 || routeSelect.disabled || routeSelect.options.length <= 1) {
+    await loadRoutesFromBackend();
+  }
+
+  const selectedRoute = getSelectedRoutePayload();
+  if (!selectedRoute) {
+    renderOutput({ error: "Khong doc duoc tuyen da chon. Thu bam Tai danh sach tuyen roi chay lai." });
     return;
   }
 
@@ -594,6 +599,15 @@ function onFieldChange() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshTokenFromStorage();
   renderOutput(DEFAULT_OUTPUT_TEXT);
+
+  // Luong 1 cham: mo popup la tu dong thu nap danh sach tuyen tu context hien co.
+  setTimeout(() => {
+    if (routeCatalog.length === 0) {
+      loadRoutesFromBackend().catch(() => {
+        // Khong chan luong chinh neu tab chua co context.
+      });
+    }
+  }, 250);
 });
 
 backendUrlInput.addEventListener("change", onFieldChange);
