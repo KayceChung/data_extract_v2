@@ -103,6 +103,7 @@ class TripSummaryRangeRequest(BaseModel):
     route_from_id: Optional[int] = Field(default=None, description="ID diem di")
     route_to_id: Optional[int] = Field(default=None, description="ID diem den")
     route_id: Optional[int] = Field(default=None, description="ID route tu company routes")
+    route_name_exact: Optional[str] = Field(default=None, description="Ten tuyen can khop chinh xac")
     auth_token: Optional[str] = Field(default=None, description="Authorization token")
     context_url: Optional[str] = Field(default=None, description="URL get_trips da bat tu page de lay trip_id[]")
     headers: Dict[str, str] = Field(default_factory=dict, description="Headers bat duoc tu page")
@@ -946,6 +947,9 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
     from_id_filter = getattr(payload, "route_from_id", None)
     to_id_filter = getattr(payload, "route_to_id", None)
     route_id_filter = getattr(payload, "route_id", None)
+    exact_route_name_filter = _normalize_text(getattr(payload, "route_name_exact", None))
+    if not exact_route_name_filter:
+        exact_route_name_filter = ""
     if route_id_filter is not None:
         try:
             route_id_filter = int(route_id_filter)
@@ -1006,6 +1010,9 @@ def trip_summary_range(payload: TripSummaryRangeRequest, _: None = Depends(_chec
 
             tu = _extract_area_name(from_area)
             den = _extract_area_name(to_area)
+            route_name_for_exact = route_name or " - ".join([part for part in [tu, den] if part])
+            if exact_route_name_filter and _normalize_text(route_name_for_exact) != exact_route_name_filter:
+                continue
             route_from_id_value = _extract_area_id(from_area)
             route_to_id_value = _extract_area_id(to_area)
             driver_1, driver_2 = _extract_driver_names_from_team_info(team_info)

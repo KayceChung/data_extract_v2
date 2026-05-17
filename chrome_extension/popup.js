@@ -345,6 +345,7 @@ function getSelectedRoutePayload() {
     route_to_id: route.toId,
     // route_id=0 tu API routes nghia la khong co route id huu dung de loc.
     route_id: Number.isFinite(Number(route.routeId)) && Number(route.routeId) > 0 ? Number(route.routeId) : null,
+    route_name_exact: route.routeName || [route.fromText, route.toText].filter(Boolean).join(" - "),
     route_label: route.routeName || [route.fromText, route.toText].filter(Boolean).join(" - ") || "Tuyen da chon",
   };
 }
@@ -506,6 +507,7 @@ async function runTripRangeSummary() {
         route_from_id: selectedRoute.route_from_id,
         route_to_id: selectedRoute.route_to_id,
         route_id: selectedRoute.route_id,
+        route_name_exact: selectedRoute.route_name_exact || null,
         auth_token: authToken || null,
         context_url: context?.url || null,
         headers: {
