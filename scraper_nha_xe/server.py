@@ -570,6 +570,9 @@ def _fetch_get_trips_rows_by_date(
         params["type"] = str(query_context.get("type"))
     if query_context.get("mid") not in (None, "", "None"):
         params["mid"] = str(query_context.get("mid"))
+    trip_ids = query_context.get("trip_ids") or []
+    if isinstance(trip_ids, list) and trip_ids:
+        params["trip_id[]"] = [str(trip_id).strip() for trip_id in trip_ids if str(trip_id).strip()]
 
     url = "https://nhaxe.vexere.com/api/v1/trip/get_trips"
 

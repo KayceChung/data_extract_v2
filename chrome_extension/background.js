@@ -63,6 +63,13 @@ function toAbsoluteTripUrl(url, fallbackUrl) {
   return raw.startsWith("/") ? `https://nhaxe.vexere.com${raw}` : `https://nhaxe.vexere.com/${raw}`;
 }
 
+function countObjectKeys(obj) {
+  if (!obj || typeof obj !== "object") {
+    return 0;
+  }
+  return Object.keys(obj).length;
+}
+
 function storeAuthorization(details) {
   const headers = details.requestHeaders || [];
   const nowIso = new Date().toISOString();
@@ -70,11 +77,15 @@ function storeAuthorization(details) {
   if (details.url && details.url.includes(TRIP_API_PATH)) {
     chrome.storage.local.get(["tripApiContexts"], (items) => {
       let arr = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
+      const existing = arr.find((ctx) => ctx && ctx.url === details.url) || null;
+      const existingHeaders = existing?.headers && typeof existing.headers === "object" ? existing.headers : {};
+      const currentHeaders = toHeaderMap(headers);
+      const mergedHeaders = mergeHeadersPreferPrimary(currentHeaders, existingHeaders);
       // Loại trùng URL
       arr = arr.filter((ctx) => ctx.url !== details.url);
       arr.unshift({
         url: details.url,
-        headers: toHeaderMap(headers),
+        headers: mergedHeaders,
         updatedAt: nowIso,
       });
       if (arr.length > 10) arr = arr.slice(0, 10);
@@ -127,11 +138,21 @@ chrome.runtime.onMessage.addListener((message) => {
   if (url.includes(TRIP_API_PATH)) {
     chrome.storage.local.get(["tripApiContexts"], (items) => {
       let arr = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
+      const existing = arr.find((ctx) => ctx && ctx.url === url) || null;
+      const existingHeaders = existing?.headers && typeof existing.headers === "object" ? existing.headers : {};
+      const absoluteUrl = toAbsoluteTripUrl(url, existing?.url);
+      const pageHookHeaders = headers;
+      // Prefer richer header set. page-hook often has sparse headers.
+      const primaryHeaders = countObjectKeys(pageHookHeaders) >= countObjectKeys(existingHeaders)
+        ? pageHookHeaders
+        : existingHeaders;
+      const fallbackHeaders = primaryHeaders === pageHookHeaders ? existingHeaders : pageHookHeaders;
+      const mergedHeaders = mergeHeadersPreferPrimary(primaryHeaders, fallbackHeaders);
       // Loại trùng URL
-      arr = arr.filter((ctx) => ctx.url !== url);
+      arr = arr.filter((ctx) => ctx.url !== url && ctx.url !== absoluteUrl);
       arr.unshift({
-        url: url,
-        headers: headers,
+        url: absoluteUrl,
+        headers: mergedHeaders,
         updatedAt: updatedAt,
         source: payload.source || "page-hook",
       });
