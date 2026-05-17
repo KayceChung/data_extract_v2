@@ -68,12 +68,17 @@ function storeAuthorization(details) {
   const nowIso = new Date().toISOString();
 
   if (details.url && details.url.includes(TRIP_API_PATH)) {
-    chrome.storage.local.set({
-      tripApiContext: {
+    chrome.storage.local.get(["tripApiContexts"], (items) => {
+      let arr = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
+      // Loại trùng URL
+      arr = arr.filter((ctx) => ctx.url !== details.url);
+      arr.unshift({
         url: details.url,
         headers: toHeaderMap(headers),
         updatedAt: nowIso,
-      },
+      });
+      if (arr.length > 10) arr = arr.slice(0, 10);
+      chrome.storage.local.set({ tripApiContexts: arr });
     });
   }
 
@@ -120,29 +125,18 @@ chrome.runtime.onMessage.addListener((message) => {
   }
 
   if (url.includes(TRIP_API_PATH)) {
-    chrome.storage.local.get(["tripApiContext"], (items) => {
-      const existing = items.tripApiContext || {};
-      const existingHeaders = existing.headers && typeof existing.headers === "object" ? existing.headers : {};
-      const mergedHeaders = mergeHeadersPreferPrimary(headers, existingHeaders);
-      const absoluteUrl = toAbsoluteTripUrl(url, existing.url);
-
-      chrome.storage.local.set({
-        tripApiContext: {
-          url: absoluteUrl,
-          headers: mergedHeaders,
-          updatedAt,
-          source: payload.source || "page-hook",
-        },
+    chrome.storage.local.get(["tripApiContexts"], (items) => {
+      let arr = Array.isArray(items.tripApiContexts) ? items.tripApiContexts : [];
+      // Loại trùng URL
+      arr = arr.filter((ctx) => ctx.url !== url);
+      arr.unshift({
+        url: url,
+        headers: headers,
+        updatedAt: updatedAt,
+        source: payload.source || "page-hook",
       });
-
-      const authValue = headers.Authorization || headers.authorization || existingHeaders.Authorization || existingHeaders.authorization;
-      if (authValue) {
-        chrome.storage.local.set({
-          authToken: authValue,
-          authTokenUpdatedAt: updatedAt,
-          authTokenSourceUrl: url,
-        });
-      }
+      if (arr.length > 10) arr = arr.slice(0, 10);
+      chrome.storage.local.set({ tripApiContexts: arr });
     });
     return;
   }

@@ -11,13 +11,20 @@
       <section class="hero">
         <p class="eyebrow">Trip range export</p>
         <h1>Chon ngay va tuyen de lay toan bo chuyen xe</h1>
-        <p class="lede">Workflow moi chi giu lai 3 buoc: nap danh sach tuyen, chon tuyen, lay JSON theo khoang ngay.</p>
+        <p class="lede">
+          Workflow moi chi giu lai 3 buoc: nap danh sach tuyen, chon tuyen,
+          lay JSON theo khoang ngay.
+        </p>
       </section>
 
       <section class="card">
         <label>
           Backend URL
-          <input id="backendUrl" type="url" placeholder="https://employeesactivities-production.up.railway.app" />
+          <input
+            id="backendUrl"
+            type="url"
+            placeholder="https://employeesactivities-production.up.railway.app"
+          />
         </label>
 
         <label>
@@ -30,7 +37,11 @@
             <span>Authorization</span>
             <button id="refreshToken" type="button">Refresh</button>
           </div>
-          <textarea id="authToken" rows="4" placeholder="Token se tu dong cap nhat khi co request tren Network"></textarea>
+          <textarea
+            id="authToken"
+            rows="4"
+            placeholder="Token se tu dong cap nhat khi co request tren Network"
+          ></textarea>
           <p id="tokenMeta" class="meta">Chua co token duoc bat.</p>
         </div>
 
@@ -44,6 +55,13 @@
           <button id="loadRoutes" class="ghost" type="button">Tai danh sach tuyen</button>
         </div>
 
+        <div class="route-toolbar">
+          <label class="route-label">
+            <span>Chon get_trips (nhiều chiều):</span>
+            <select id="tripApiContextsSelect" multiple size="3" style="min-width:320px;max-width:100%;margin-top:4px"></select>
+          </label>
+        </div>
+
         <div class="grid">
           <label>
             Tu ngay
@@ -55,7 +73,13 @@
           </label>
         </div>
 
-        <button id="runTripRangeSummary" class="primary" type="button">Lay toan bo chuyen xe theo JSON</button>
+        <button id="runTripRangeSummary" class="primary" type="button">
+          Lay toan bo chuyen xe theo JSON
+        </button>
+        <div id="batchProgress" class="progress-box hidden" aria-live="polite">
+          <p id="progressTitle" class="progress-title">Dang cho chay...</p>
+          <p id="progressStats" class="progress-stats">Dot 0 | Lay 0 | Ghi 0 | Cap nhat 0 | Bo qua 0</p>
+        </div>
       </section>
 
       <section class="card output-card">
