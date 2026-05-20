@@ -73,8 +73,32 @@ function buildCapNhatLuc(item, fallbackNow) {
   return fallbackNow;
 }
 
+function normalizeIncomingItem(item) {
+  if (Array.isArray(item)) {
+    // Array order from some clients:
+    // ID, Ngay, Trip ID, Tuyen, Tu, Den, Gio xuat ben, Tai xe, BKS, Cap nhat luc, Ghi chu, Loai luot
+    return {
+      id: item[0] || "",
+      ngay: item[1] || "",
+      trip_id: item[2] || "",
+      tuyen: item[3] || "",
+      tu: item[4] || "",
+      den: item[5] || "",
+      gio_xuat_ben: item[6] || "",
+      tai_xe_1: item[7] || "",
+      tai_xe_2: "",
+      bks: item[8] || "",
+      cap_nhat_luc: item[9] || "",
+      note: item[10] || "",
+    };
+  }
+  return item || {};
+}
+
 function buildRowsForItem(item, now) {
+  item = normalizeIncomingItem(item);
   var tripId = normalizeTripId(item.trip_id);
+  var ngay = item.ngay || "";
   if (!tripId) {
     return [];
   }
@@ -84,8 +108,8 @@ function buildRowsForItem(item, now) {
   var capNhatLuc = buildCapNhatLuc(item, now);
 
   var base = [
-    "",
-    item.ngay || "",
+    "", // Placeholder for ID, will be set below
+    ngay,
     tripId,
     item.tuyen || "",
     item.tu || "",
@@ -93,33 +117,46 @@ function buildRowsForItem(item, now) {
     item.gio_xuat_ben || "",
   ];
 
-  // Rule: moi dong chi co 1 lai xe. Neu 2 lai thi tach 2 dong.
-  if (d1 && d2) {
-    return [
-      {
-        key: tripId + "|" + d1,
-        row: base.concat([d1, item.bks || "", capNhatLuc, item.note || "", "2 Lái"]),
-      },
-      {
-        key: tripId + "|" + d2,
-        row: base.concat([d2, item.bks || "", capNhatLuc, item.note || "", "2 Lái"]),
-      },
-    ];
-  }
-
-  var onlyDriver = d1 || d2 || "";
-  return [
-    {
-      key: tripId + "|" + onlyDriver,
-      row: base.concat([
-        onlyDriver,
+  var rows = [];
+  // If both drivers exist and are different, create two rows
+  if (d1 && d2 && d1 !== d2) {
+    rows.push({
+      key: ngay + "_" + tripId + "_" + d1,
+      row: [ngay + "_" + tripId + "_" + d1].concat(base.slice(1)).concat([
+        d1,
         item.bks || "",
         capNhatLuc,
         item.note || "",
-        classifyTripType(item.note, onlyDriver, ""),
+        "2 Lái",
       ]),
-    },
-  ];
+    });
+    rows.push({
+      key: ngay + "_" + tripId + "_" + d2,
+      row: [ngay + "_" + tripId + "_" + d2].concat(base.slice(1)).concat([
+        d2,
+        item.bks || "",
+        capNhatLuc,
+        item.note || "",
+        "2 Lái",
+      ]),
+    });
+    return rows;
+  }
+
+  // Only one driver or both are the same
+  var onlyDriver = d1 || d2 || "";
+  var uniqueId = ngay + "_" + tripId + (onlyDriver ? ("_" + onlyDriver) : "");
+  rows.push({
+    key: uniqueId,
+    row: [uniqueId].concat(base.slice(1)).concat([
+      onlyDriver,
+      item.bks || "",
+      capNhatLuc,
+      item.note || "",
+      classifyTripType(item.note, onlyDriver, ""),
+    ]),
+  });
+  return rows;
 }
 
 function doPost(e) {

@@ -1,23 +1,75 @@
+const backendUrlInput = document.getElementById("backendUrl");
+const apiKeyInput = document.getElementById("apiKey");
+const authTokenInput = document.getElementById("authToken");
+const loadRoutesButton = document.getElementById("loadRoutes");
+
+// Hàm tải danh sách tuyến từ backend
+async function loadRoutesFromBackend() {
+  const backendUrl = backendUrlInput.value.trim();
+  const apiKey = apiKeyInput ? apiKeyInput.value.trim() : "";
+  const authToken = authTokenInput ? authTokenInput.value.trim() : "";
+
+  if (!backendUrl) {
+    renderOutput({ error: "Chưa nhập Backend URL." });
+    return;
+  }
+
+  loadRoutesButton.disabled = true;
+  loadRoutesButton.textContent = "Đang tải...";
+
+  try {
+    const response = await fetch(`${backendUrl.replace(/\/$/, "")}/routes-raw`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(apiKey ? { "X-API-Key": apiKey } : {}),
+      },
+      body: JSON.stringify({
+        headers: {
+          Authorization: authToken,
+        },
+        auth_token: authToken,
+      }),
+    });
+    const data = await response.json();
+    const items = data.data?.items || data.data || [];
+    routeCatalog = items.map(route => ({
+      value: JSON.stringify({
+        routeName: route.name || route.route_name || "",
+        fromText: route.from_name || route.from || "",
+        toText: route.to_name || route.to || "",
+        fromId: route.from_id || "",
+        toId: route.to_id || "",
+        routeId: route.route_id || route.id || "",
+      }),
+      label: route.name || route.route_name || "",
+    }));
+    populateRouteSelect();
+    renderOutput({ message: `Đã tải ${routeCatalog.length} tuyến.` });
+  } catch (err) {
+    renderOutput({ error: `Không tải được danh sách tuyến: ${err}` });
+  } finally {
+    loadRoutesButton.disabled = false;
+    loadRoutesButton.textContent = "Tải danh sách tuyến";
+  }
+}
+
+if (loadRoutesButton) {
+  loadRoutesButton.addEventListener("click", loadRoutesFromBackend);
+}
 const DEFAULT_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyL6ciqQOtp1cbcbLVnYd_WMvZg4pwUXQzUQg-1mtO9ny91iIMA4mJA9nGO02XCI5BSzA/exec";
 const DEFAULT_OUTPUT_TEXT = "Chua co du lieu.";
 const ROUTE_ALL_VALUE = "__all__";
 
-const tokenMeta = document.getElementById("tokenMeta");
-const routeSelect = document.getElementById("routeSelect");
-const rangeFromDateInput = document.getElementById("rangeFromDate");
-const rangeToDateInput = document.getElementById("rangeToDate");
 const output = document.getElementById("output");
-const loadRoutesButton = document.getElementById("loadRoutes");
-const runTripRangeSummaryButton = document.getElementById("runTripRangeSummary");
-const refreshTokenButton = document.getElementById("refreshToken");
 const copyJsonButton = document.getElementById("copyJson");
 const pushToSheetButton = document.getElementById("pushToSheet");
 const sheetsWebAppUrlInput = document.getElementById("sheetsWebAppUrl");
-const toggleNetworkCaptureButton = document.getElementById("toggleNetworkCapture");
-const showNetworkLogsButton = document.getElementById("showNetworkLogs");
-const copyNetworkLogsButton = document.getElementById("copyNetworkLogs");
-const clearNetworkLogsButton = document.getElementById("clearNetworkLogs");
-const clearTripCaptureButton = document.getElementById("clearTripCapture");
+const routeSelect = document.getElementById("routeSelect");
+const rangeFromDateInput = document.getElementById("rangeFromDateInput");
+const rangeToDateInput = document.getElementById("rangeToDateInput");
+
+
 
 let lastJsonText = "";
 let routeCatalog = [];
@@ -67,6 +119,30 @@ function toDisplayDateValue(value) {
 function toComparableDateKey(value) {
   const iso = toDateInputValue(value);
   return iso || "";
+}
+
+function normalizeItemForSheet(item) {
+  if (Array.isArray(item)) {
+    // Array order: ID, Ngay, Trip ID, Tuyen, Tu, Den, Gio xuat ben, Tai xe, BKS, Cap nhat luc, Ghi chu, Loai luot
+    return {
+      id: item[0] || "",
+      ngay: item[1] || "",
+      trip_id: item[2] || "",
+      tuyen: item[3] || "",
+      tu: item[4] || "",
+      den: item[5] || "",
+      gio_xuat_ben: item[6] || "",
+      tai_xe: item[7] || "",
+      bks: item[8] || "",
+      cap_nhat_luc: item[9] || new Date().toISOString(),
+      note: item[10] || "",
+    };
+  }
+
+  return {
+    ...item,
+    cap_nhat_luc: item?.cap_nhat_luc || item?.capNhatLuc || new Date().toISOString(),
+  };
 }
 
 function normalizeText(value) {
@@ -291,21 +367,17 @@ function buildRouteCatalogFromItems(items) {
 
 function populateRouteSelect(selectedValue) {
   routeSelect.textContent = "";
-
   const allOption = document.createElement("option");
   allOption.value = ROUTE_ALL_VALUE;
-  allOption.textContent = "Tat ca tuyen";
+  allOption.textContent = "Tất cả tuyến";
   routeSelect.appendChild(allOption);
-
   for (const route of routeCatalog) {
     const option = document.createElement("option");
     option.value = route.value;
     option.textContent = route.label;
     routeSelect.appendChild(option);
   }
-
-  const available = new Set([ROUTE_ALL_VALUE, ...routeCatalog.map((route) => route.value)]);
-  routeSelect.value = available.has(selectedValue) ? selectedValue : ROUTE_ALL_VALUE;
+  routeSelect.value = selectedValue || ROUTE_ALL_VALUE;
 }
 
 function routeMatchesFilter(item, routeFilter) {
@@ -740,30 +812,8 @@ async function pushCapturedTripsToSheet() {
       // Ignore - will use items as-is
     }
 
-    // Format items for Google Sheets
-    const formattedItems = itemsForSheet.map((item) => {
-      if (Array.isArray(item)) {
-        // Already in array format from server
-        return item;
-      }
-
-      // Convert from object to array format for Sheets
-      // Order: ID, Ngay, Trip ID, Tuyen, Tu, Den, Gio xuat ben, Tai xe, BKS, Cap nhat luc, Ghi chu, Loai luot
-      return [
-        item.id || item.trip_id || "",
-        item.ngay || "",
-        item.trip_id || "",
-        item.tuyen || "",
-        item.tu || "",
-        item.den || "",
-        item.gio_xuat_ben || "",
-        item.tai_xe || item.tai_xe_1 || "",
-        item.bks || "",
-        new Date().toISOString(),
-        item.ghi_chu || item.note || "",
-        "", // loai_luot - let sheets determine
-      ];
-    });
+    // Apps Script expects object items with keys like trip_id, tai_xe_1, tai_xe_2...
+    const normalizedItems = itemsForSheet.map((item) => normalizeItemForSheet(item));
 
     // Push to Google Sheets
     const response = await fetch(sheetsUrl, {
@@ -772,7 +822,7 @@ async function pushCapturedTripsToSheet() {
       body: JSON.stringify({
         from_date: toDisplayDateValue(snapshot.captureDate || getTodayValue()),
         to_date: toDisplayDateValue(snapshot.captureDate || getTodayValue()),
-        items: formattedItems,
+        items: normalizedItems,
       }),
     });
 
@@ -874,16 +924,13 @@ function onFieldChange() {
   saveState();
 }
 
+
 document.addEventListener("DOMContentLoaded", async () => {
   renderOutput(DEFAULT_OUTPUT_TEXT);
-  await ensureAutomatedStep1And2();
-  await refreshFromStorage();
-  await refreshNetworkButtons();
+  // Nếu cần, khởi tạo dữ liệu hoặc các thao tác khác ở đây
 });
 
-refreshTokenButton.addEventListener("click", refreshFromStorage);
-loadRoutesButton.addEventListener("click", loadRoutesFromCapture);
-runTripRangeSummaryButton.addEventListener("click", runDirectTripExtraction);
+// Đã loại bỏ các nút và hàm không còn tồn tại để tránh lỗi
 
 // Smart push to sheet - try captured data first, then fallback to JSON
 pushToSheetButton.addEventListener("click", async () => {
@@ -925,57 +972,5 @@ copyJsonButton.addEventListener("click", async () => {
   }
 });
 
-toggleNetworkCaptureButton.addEventListener("click", async () => {
-  const state = await getNetworkState();
-  const next = !state.enabled;
-  setNetworkCaptureEnabled(next);
-  await new Promise((resolve) => setTimeout(resolve, 120));
-  await refreshNetworkButtons();
-  renderOutput({
-    status: "ok",
-    message: next ? "Da bat doc toan bo network tren vexere." : "Da tat doc network.",
-    network_capture_enabled: next,
-    logs_count: state.logs.length,
-  });
-});
 
-showNetworkLogsButton.addEventListener("click", async () => {
-  const state = await getNetworkState();
-  renderOutput({
-    network_capture_enabled: state.enabled,
-    count: state.logs.length,
-    logs: state.logs,
-  });
-});
-
-copyNetworkLogsButton.addEventListener("click", async () => {
-  const state = await getNetworkState();
-  const text = JSON.stringify({
-    network_capture_enabled: state.enabled,
-    count: state.logs.length,
-    logs: state.logs,
-  }, null, 2);
-  try {
-    await navigator.clipboard.writeText(text);
-    copyNetworkLogsButton.textContent = "Da copy";
-    setTimeout(() => {
-      copyNetworkLogsButton.textContent = "Copy network";
-    }, 1200);
-  } catch (error) {
-    renderOutput({ error: error.message || String(error) });
-  }
-});
-
-clearNetworkLogsButton.addEventListener("click", async () => {
-  clearNetworkLogs();
-  await new Promise((resolve) => setTimeout(resolve, 120));
-  const state = await getNetworkState();
-  renderOutput({ status: "ok", message: "Da xoa log network.", count: state.logs.length });
-});
-
-clearTripCaptureButton.addEventListener("click", async () => {
-  clearTripCapture();
-  await new Promise((resolve) => setTimeout(resolve, 120));
-  await refreshFromStorage();
-  renderOutput({ status: "ok", message: "Da xoa snapshot get_trips." });
-});
+// Đã loại bỏ các sự kiện và biến không còn tồn tại để tránh lỗi

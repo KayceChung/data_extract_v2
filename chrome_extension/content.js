@@ -38,6 +38,14 @@ window.addEventListener("message", (event) => {
 
   const data = event.data;
   if (!data || data.type !== "VEXERE_TRIP_CAPTURE") {
+    if (!data || data.type !== "VEXERE_TRIP_RESPONSE") {
+      return;
+    }
+
+    safeRuntimeSendMessage({
+      type: "VEXERE_TRIP_RESPONSE",
+      payload: data.payload,
+    });
     return;
   }
 

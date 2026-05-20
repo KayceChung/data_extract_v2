@@ -3,78 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trip Range Export</title>
+    <title>Trip Extract to Sheet</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="shell">
       <section class="hero">
-        <p class="eyebrow">Trip range export</p>
-        <h1>Chon ngay va tuyen de lay toan bo chuyen xe</h1>
-        <p class="lede">Workflow moi chi giu lai 3 buoc: nap danh sach tuyen, chon tuyen, lay JSON theo khoang ngay.</p>
-      </section>
-
-      <section class="card">
-        <label>
-          Backend URL
-          <input id="backendUrl" type="url" placeholder="https://employeesactivities-production.up.railway.app" />
-        </label>
-
-        <label>
-          API Key
-          <input id="apiKey" type="password" placeholder="De trong neu dung localhost" />
-        </label>
-
-        <div class="token-box">
-          <div class="token-head">
-            <span>Authorization</span>
-            <button id="refreshToken" type="button">Refresh</button>
-          </div>
-          <textarea id="authToken" rows="4" placeholder="Token se tu dong cap nhat khi co request tren Network"></textarea>
-          <p id="tokenMeta" class="meta">Chua co token duoc bat.</p>
-        </div>
-
-        <div class="route-toolbar">
-          <label class="route-label">
-            Tuyen xe
-            <select id="routeSelect">
-              <option value="">Chua tai danh sach tuyen</option>
-            </select>
-          </label>
-          <button id="loadRoutes" class="ghost" type="button">Tai danh sach tuyen</button>
-        </div>
-
-        <div class="grid">
-          <label>
-            Tu ngay
-            <input id="rangeFromDate" type="date" />
-          </label>
-          <label>
-            Den ngay
-            <input id="rangeToDate" type="date" />
-          </label>
-        </div>
-
-        <button id="runTripRangeSummary" class="primary" type="button">Lay toan bo chuyen xe theo JSON</button>
+        <p class="eyebrow">Trip capture</p>
+        <h1>Trich xuat chuyen xe tu network va day len Google Sheet</h1>
+        <p class="lede">Luong moi: bat network, mo tab nhaxe de phat sinh get_trips, sau do trich xuat va day thang len Apps Script.</p>
       </section>
 
       <section class="card output-card">
         <div class="token-head">
-          <span>Ket qua</span>
+          <span>Kết quả</span>
           <div class="action-row">
             <button id="copyJson" type="button">Copy JSON</button>
-            <button id="pushToSheet" type="button" class="ghost">Day len Google Sheet</button>
+            <button id="pushToSheet" type="button" class="ghost">Đẩy lên Google Sheet</button>
           </div>
         </div>
-        <pre id="output">Chua co du lieu.</pre>
+        <pre id="output">Chưa có dữ liệu.</pre>
       </section>
-
+        <section class="card">
+          <label for="routeSelect">Chọn tuyến</label>
+          <select id="routeSelect"></select>
+        </section>
+        <section class="card">
+          <label for="rangeFromDateInput">Từ ngày</label>
+          <input id="rangeFromDateInput" type="date" />
+          <label for="rangeToDateInput">Đến ngày</label>
+          <input id="rangeToDateInput" type="date" />
+        </section>
       <section class="card">
         <label>
           Google Sheets Web App URL
           <input id="sheetsWebAppUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
         </label>
-        <p class="meta">Da gan san URL, khong can sua chi khi thay doi sheets.</p>
+        <p class="meta">Dữ liệu đẩy lên phải có trường items với các cột: ngay, trip_id, tuyen, tu, den, gio_xuat_ben, tai_xe_1, tai_xe_2, bks, note.</p>
       </section>
     </main>
 

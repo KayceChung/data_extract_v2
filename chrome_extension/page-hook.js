@@ -64,10 +64,53 @@
     );
   }
 
+  function emitTripResponse(url, statusCode, responseData) {
+    let resolvedUrl = url;
+    try {
+      resolvedUrl = new URL(url, window.location.origin).href;
+    } catch (_error) {
+      resolvedUrl = url;
+    }
+
+    window.postMessage(
+      {
+        type: "VEXERE_TRIP_RESPONSE",
+        payload: {
+          url: resolvedUrl,
+          statusCode: Number.isFinite(Number(statusCode)) ? Number(statusCode) : null,
+          responseData,
+          updatedAt: new Date().toISOString(),
+          source: "page-hook",
+        },
+      },
+      "*"
+    );
+  }
+
+  function safeParseJson(text) {
+    if (typeof text !== "string") {
+      return null;
+    }
+    const raw = text.trim();
+    if (!raw) {
+      return null;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function isTripUrl(url) {
+    return typeof url === "string" && url.includes(TRIP_API_PATH);
+  }
+
   const originalFetch = window.fetch;
   window.fetch = function patchedFetch(input, init) {
+    const url = typeof input === "string" ? input : input?.url;
+
     try {
-      const url = typeof input === "string" ? input : input?.url;
       const headers = {
         ...headersToObject(input?.headers),
         ...headersToObject(init?.headers),
@@ -80,7 +123,28 @@
       // Ignore hook errors.
     }
 
-    return originalFetch.apply(this, arguments);
+    return originalFetch.apply(this, arguments).then((response) => {
+      try {
+        if (isTripUrl(url)) {
+          response
+            .clone()
+            .text()
+            .then((bodyText) => {
+              const parsed = safeParseJson(bodyText);
+              if (parsed) {
+                emitTripResponse(url, response.status, parsed);
+              }
+            })
+            .catch(() => {
+              // Ignore body parse errors.
+            });
+        }
+      } catch (_error) {
+        // Ignore hook errors.
+      }
+
+      return response;
+    });
   };
 
   const originalOpen = XMLHttpRequest.prototype.open;
@@ -105,6 +169,19 @@
       const headers = this.__vexereHeaders || {};
       if (shouldCapture(url, headers)) {
         emit(url, headers);
+      }
+
+      if (isTripUrl(url)) {
+        this.addEventListener("loadend", () => {
+          try {
+            const parsed = safeParseJson(this.responseText);
+            if (parsed) {
+              emitTripResponse(url, this.status, parsed);
+            }
+          } catch (_error) {
+            // Ignore response parse errors.
+          }
+        });
       }
     } catch (_error) {
       // Ignore hook errors.
