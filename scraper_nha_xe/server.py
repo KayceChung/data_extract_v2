@@ -7,7 +7,7 @@ import os
 import unicodedata
 from datetime import datetime, timedelta
 from http.cookies import SimpleCookie
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, List
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import requests
@@ -135,7 +135,7 @@ class CapturedTripItem(BaseModel):
 class CapturedTripsRequest(BaseModel):
     """Payload nhan du lieu trip capture tu extension."""
 
-    items: list[CapturedTripItem] = Field(default_factory=list, description="Danh sach trip capture")
+    items: List[CapturedTripItem] = Field(default_factory=list, description="Danh sach trip capture")
     capture_date: Optional[str] = Field(default=None, description="Ngay capture")
     source: Optional[str] = Field(default="extension", description="Nguon du lieu")
 
